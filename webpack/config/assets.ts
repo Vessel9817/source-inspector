@@ -29,25 +29,31 @@ export const moduleRules: NonNullable<webpack.ModuleOptions['rules']> = [
     }
 ];
 
+const LOCALE_PATH_MAPPING: CopyWebpackPlugin.Pattern = {
+    from: path.join(PROJECT_ROOT, '_locales'),
+    to: path.join(OUTPUT_ABS_DIR, '_locales'),
+    transform: (datum) => {
+        const locale = JSON.parse(datum.toString());
+
+        assert.ok(typeof locale === 'object');
+        assert.ok(locale != null);
+
+        delete locale?.$schema;
+
+        return JSON.stringify(locale, null, IS_DEV_MODE ? 2 : undefined);
+    }
+};
+const PRIVACY_POLICY_PATH_MAPPING = {
+    from: path.join(PROJECT_ROOT, 'PRIVACY.md'),
+    to: path.join(OUTPUT_ABS_DIR, 'PRIVACY.md')
+};
+
 export const plugins = [
-    // Packaging icons and translations
     new CopyWebpackPlugin({
         patterns: [
             ...ICON_PATH_MAPPINGS,
-            {
-                from: path.join(PROJECT_ROOT, '_locales'),
-                to: path.join(OUTPUT_ABS_DIR, '_locales'),
-                transform: (datum) => {
-                    const locale = JSON.parse(datum.toString());
-
-                    assert.ok(typeof locale === 'object');
-                    assert.ok(locale != null);
-
-                    delete locale?.$schema;
-
-                    return JSON.stringify(locale, null, IS_DEV_MODE ? 2 : undefined);
-                }
-            }
+            LOCALE_PATH_MAPPING,
+            PRIVACY_POLICY_PATH_MAPPING
         ]
     }),
 
