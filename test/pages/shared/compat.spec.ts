@@ -21,6 +21,7 @@ describe('cross-browser compatibility utilities', () => {
                 }
 
                 // Test
+                // TODO Why is `compat` receiving `typeof BROWSER === 'undefined'`?
                 const compat = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
 
                 compat.action.onClicked.addListener((...args) => {});
