@@ -16,6 +16,10 @@ export const runtime = {
     sendMessage: chrome.runtime.sendMessage,
 };
 
+export const i18n = {
+    getMessage: chrome.i18n.getMessage,
+};
+
 export namespace Runtime {
     export interface Port extends browser.runtime.Port {}
 
