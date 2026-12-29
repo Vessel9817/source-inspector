@@ -64,6 +64,24 @@ describe('Mocking utilities', () => {
                     'Mocked value failed to reach import'
                 );
             });
+
+            it('as module dependencies', async (t) => {
+                // Cleanup
+                t.after(() => {
+                    t.mock.restoreAll();
+                });
+
+                // Test
+                mockEnv({ NODE_ENV: 'abc' }, t);
+
+                const mod = await load<typeof import('./_import')>(import.meta.resolve('./_import'));
+
+                assert.equal(
+                    mod.NODE_ENV,
+                    'abc',
+                    'Mocked value failed to reach import'
+                );
+            });
         });
 
         it('mocks getMessage', async (t) => {
