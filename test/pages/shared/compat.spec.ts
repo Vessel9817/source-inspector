@@ -11,13 +11,13 @@ describe('cross-browser compatibility utilities', () => {
 
             it('shims the Actions API', async (t) => {
                 // Mockups
-                let action;
+                let addListener;
 
                 if (BROWSER === 'chrome') {
-                    action = t.mock.method(globalThis.chrome.action.onClicked, 'addListener');
+                    addListener = t.mock.method(globalThis.chrome.action.onClicked, 'addListener');
                 }
                 else {
-                    action = t.mock.method(globalThis.browser.browserAction.onClicked, 'addListener');
+                    addListener = t.mock.method(globalThis.browser.browserAction.onClicked, 'addListener');
                 }
 
                 // Test
@@ -25,7 +25,11 @@ describe('cross-browser compatibility utilities', () => {
 
                 compat.action.onClicked.addListener((...args) => {});
 
-                assert.equal(action.mock.callCount(), 1, 'Unexpected action shim');
+                assert.equal(
+                    addListener.mock.callCount(),
+                    1,
+                    'Unexpected action shim'
+                );
             });
 
             afterEach(() => {
