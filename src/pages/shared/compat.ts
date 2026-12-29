@@ -44,7 +44,7 @@ const _windows = {
 /**
  * Unavailable on Firefox for Android. Instead, see: {@link tabs}
  */
-export const windows = _windows as typeof _windows | undefined;
+const windows = _windows as typeof _windows | undefined;
 
 const compat = {
     action,
