@@ -1,4 +1,4 @@
-import { compat } from './compat';
+import compat from './compat';
 
 /**
  * Tests whether the extension has permission to inject into the given URI

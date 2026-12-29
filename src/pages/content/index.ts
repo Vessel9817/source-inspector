@@ -20,7 +20,7 @@ import type {
     UpdateTextMsg
 } from '../popup/msgs';
 import { getMessage } from '../shared';
-import { compat, Compat } from '../shared/compat';
+import compat, { type Compat } from '../shared/compat';
 import { type AttributeCacheEntry, updateAttributeCache } from './attributeCache';
 
 /**

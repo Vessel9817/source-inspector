@@ -47,7 +47,7 @@ const _windows = {
  */
 export const windows = _windows as typeof _windows | undefined;
 
-export const compat = {
+const compat = {
     action,
     extension,
     i18n,
@@ -68,3 +68,5 @@ export namespace Compat {
         export interface Tab extends browser.tabs.Tab {}
     }
 }
+
+export default compat;

@@ -23,7 +23,7 @@ describe('cross-browser compatibility utilities', () => {
                 }
 
                 // Test
-                const { compat } = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
+                const { default: compat } = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
 
                 compat.action.onClicked.addListener((...args) => {});
 

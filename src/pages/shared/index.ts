@@ -1,5 +1,5 @@
 import { createRoot, type Root } from 'react-dom/client';
-import { compat } from './compat';
+import compat from './compat';
 // Be VERY intentional about importing from outside src/
 import type { BrowserName } from '../../../webpack/validators';
 
