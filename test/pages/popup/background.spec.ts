@@ -28,17 +28,23 @@ describe('popup background script', () => {
                     });
                 };
 
-                if (BROWSER === 'chrome') {
-                    t.mock.method(globalThis.chrome.action.onClicked, 'addListener', addListener);
-                }
-                else {
-                    t.mock.method(globalThis.browser.browserAction.onClicked, 'addListener', addListener);
-                }
+                mockEnv({ BROWSER }, t);
 
-                const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
+                const { default: compat } = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
+
+                t.mock.method(compat.action.onClicked, 'addListener', addListener);
+                t.mock.module(
+                    import.meta.resolve('../../../src/pages/shared/compat'),
+                    {
+                        exports: {
+                            default: compat
+                        }
+                    }
+                );
+
+                const cleanup = t.mock.method(compat.runtime.onMessage, 'removeListener');
 
                 t.mock.timers.enable({ apis: ['setTimeout'] });
-                mockEnv({ BROWSER }, t);
 
                 // Test
                 const { default: registerPopup } = await load<typeof import('../../../src/pages/popup/background')>('../../../src/pages/popup/background');
