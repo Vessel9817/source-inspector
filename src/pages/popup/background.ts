@@ -1,6 +1,7 @@
 import { E_ALREADY_LOCKED, Mutex, tryAcquire } from 'async-mutex';
-import { BROWSER, getMessage } from '../shared';
+import { getMessage } from '../shared';
 import { testInjectionUri } from '../shared/background';
+import { action } from '../shared/compat';
 import { type ConnectMsg } from './msgs';
 
 // Shared exports
@@ -202,7 +203,7 @@ class Popup {
      * in a new tab when the extension icon is clicked
      */
     public static registerPopup(): void {
-        (BROWSER === 'chrome' ? chrome.action : browser.browserAction).onClicked.addListener(Popup.tryCreatingPopup);
+        action.onClicked.addListener(Popup.tryCreatingPopup);
     }
 }
 

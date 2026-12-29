@@ -29,10 +29,10 @@ describe('popup background script', () => {
                 };
 
                 if (BROWSER === 'chrome') {
-                    globalThis.chrome.action.onClicked.addListener = addListener;
+                    t.mock.method(globalThis.chrome.action.onClicked, 'addListener', addListener);
                 }
                 else {
-                    globalThis.browser.browserAction.onClicked.addListener = addListener;
+                    t.mock.method(globalThis.browser.browserAction.onClicked, 'addListener', addListener);
                 }
 
                 const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
