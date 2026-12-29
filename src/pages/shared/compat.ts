@@ -2,11 +2,15 @@
  * Cross-browser compatibility utilities
  */
 
+const _action = (typeof browser !== 'undefined' && browser.browserAction)
+    || (typeof chrome !== 'undefined' && chrome.action)
+    || undefined;
+
 /**
  * Not available in content scripts
  */
 const action = {
-    onClicked: (browser.browserAction ?? chrome.action)?.onClicked,
+    onClicked: _action?.onClicked!,
 };
 
 const runtime = {
