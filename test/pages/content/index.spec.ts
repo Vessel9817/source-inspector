@@ -36,7 +36,7 @@ describe('content script', () => {
                 // Mockups
                 const cleanup = t.mock.method(globalThis.chrome.runtime.onConnect, 'removeListener');
 
-                t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
+                t.mock.timers.enable({ apis: ['setTimeout'] });
                 mockEnv({ BROWSER: BROWSER }, t);
 
                 // Test

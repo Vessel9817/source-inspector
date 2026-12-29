@@ -37,7 +37,7 @@ describe('popup background script', () => {
 
                 const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
 
-                t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
+                t.mock.timers.enable({ apis: ['setTimeout'] });
                 mockEnv({ BROWSER }, t);
 
                 // Test
