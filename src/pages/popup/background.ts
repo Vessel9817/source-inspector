@@ -1,7 +1,7 @@
 import { E_ALREADY_LOCKED, Mutex, tryAcquire } from 'async-mutex';
 import { getMessage } from '../shared';
 import { testInjectionUri } from '../shared/background';
-import { action, runtime, Runtime, tabs, Tabs, scripting } from '../shared/compat';
+import { action, runtime, Runtime, tabs, Tabs, scripting, windows } from '../shared/compat';
 import { type ConnectMsg } from './msgs';
 
 // Shared exports
@@ -152,9 +152,9 @@ class Popup {
      */
     private initializePopupBroker(): void {
         // Opening popup
-        if (chrome.windows) {
+        if (windows) {
             // Chrome and Firefox
-            chrome.windows.create(
+            windows.create(
                 {
                     url: runtime.getURL('popup.html'),
                     type: 'popup'

@@ -36,6 +36,15 @@ export const extension = {
     isAllowedFileSchemeAccess: browser.extension.isAllowedFileSchemeAccess,
 };
 
+const _windows = {
+    create: chrome.windows.create
+};
+
+/**
+ * Unavailable on Firefox for Android. Instead, see: {@link tabs}
+ */
+export const windows = _windows as typeof _windows | undefined;
+
 export namespace Runtime {
     export interface Port extends browser.runtime.Port {}
 
