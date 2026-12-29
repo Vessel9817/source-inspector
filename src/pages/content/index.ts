@@ -20,7 +20,7 @@ import type {
     UpdateTextMsg
 } from '../popup/msgs';
 import { getMessage } from '../shared';
-import { runtime, Runtime } from '../shared/compat';
+import { compat, Compat } from '../shared/compat';
 import { type AttributeCacheEntry, updateAttributeCache } from './attributeCache';
 
 /**
@@ -82,7 +82,7 @@ const ADD_NODE_SUPPORTED_TYPES = new Set<Readonly<number>>([
     // ,Node['ENTITY_NODE']
     // ,Node['NOTATION_NODE']
 ]);
-let _connection: Runtime.Port | undefined;
+let _connection: Compat.Runtime.Port | undefined;
 let _observer: MutationObserver | undefined;
 const _elementMap = new WeakMap<Node, string>();
 const _attrMap = new WeakMap<Element, AttributeCacheEntry[]>();
@@ -449,14 +449,14 @@ function _disconnect(): void {
  * preventing new connections from being established
  */
 function _disconnectBackground(): void {
-    runtime.onConnect.removeListener(_onConnect);
+    compat.runtime.onConnect.removeListener(_onConnect);
 }
 
 /**
  * The connection handler. Posts document updates to the popup.
  * @param connection The new connection
  */
-function _onConnect(connection: Runtime.Port): void {
+function _onConnect(connection: Compat.Runtime.Port): void {
     console.log(getMessage('script_connected', []));
 
     // Completing connection initialization
@@ -488,8 +488,8 @@ function _onConnect(connection: Runtime.Port): void {
  */
 function _connect(): void {
     // Notifying background we're ready to connect
-    runtime.onConnect.addListener(_onConnect);
-    void runtime.sendMessage(runtime.id, {} as any);
+    compat.runtime.onConnect.addListener(_onConnect);
+    void compat.runtime.sendMessage(compat.runtime.id, {} as any);
     console.log(getMessage('script_ready', []));
 
     // Removing listener after fixed timeout

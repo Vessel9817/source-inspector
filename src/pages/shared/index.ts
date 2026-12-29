@@ -1,5 +1,5 @@
 import { createRoot, type Root } from 'react-dom/client';
-import { i18n } from './compat';
+import { compat } from './compat';
 // Be VERY intentional about importing from outside src/
 import type { BrowserName } from '../../../webpack/validators';
 
@@ -160,7 +160,7 @@ export function getMessage(
     messageName: keyof typeof import('../../../_locales/en/messages.json'),
     substitutions: string[]
 ): string {
-    return i18n.getMessage(messageName, substitutions);
+    return compat.i18n.getMessage(messageName, substitutions);
 }
 
 /**

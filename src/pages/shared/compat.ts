@@ -4,11 +4,13 @@
 
 import { BROWSER } from '.';
 
-export const action = BROWSER === 'chrome'
-    ? chrome.action
-    : browser.browserAction;
+const action = {
+    onClicked: BROWSER === 'chrome'
+        ? chrome.action.onClicked
+        : browser.browserAction.onClicked,
+};
 
-export const runtime = {
+const runtime = {
     id: chrome.runtime.id,
     getURL: chrome.runtime.getURL,
     onConnect: chrome.runtime.onConnect,
@@ -16,21 +18,21 @@ export const runtime = {
     sendMessage: chrome.runtime.sendMessage,
 };
 
-export const i18n = {
+const i18n = {
     getMessage: chrome.i18n.getMessage,
 };
 
-export const tabs = {
+const tabs = {
     create: chrome.tabs.create,
     sendMessage: chrome.tabs.sendMessage,
 };
 
-export const scripting = {
+const scripting = {
     executeScript: chrome.scripting.executeScript,
     ExecutionWorld: chrome.scripting.ExecutionWorld,
 };
 
-export const extension = {
+const extension = {
     inIncognitoContext: chrome.extension.inIncognitoContext,
     isAllowedIncognitoAccess: browser.extension.isAllowedIncognitoAccess,
     isAllowedFileSchemeAccess: browser.extension.isAllowedFileSchemeAccess,
@@ -45,12 +47,24 @@ const _windows = {
  */
 export const windows = _windows as typeof _windows | undefined;
 
-export namespace Runtime {
-    export interface Port extends browser.runtime.Port {}
+export const compat = {
+    action,
+    extension,
+    i18n,
+    runtime,
+    scripting,
+    tabs,
+    windows,
+};
 
-    export interface MessageSender extends browser.runtime.MessageSender {}
-}
+export namespace Compat {
+    export namespace Runtime {
+        export interface Port extends browser.runtime.Port {}
 
-export namespace Tabs {
-    export interface Tab extends browser.tabs.Tab {}
+        export interface MessageSender extends browser.runtime.MessageSender {}
+    }
+
+    export namespace Tabs {
+        export interface Tab extends browser.tabs.Tab {}
+    }
 }

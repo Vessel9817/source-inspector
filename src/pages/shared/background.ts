@@ -1,4 +1,4 @@
-import { extension } from './compat';
+import { compat } from './compat';
 
 /**
  * Tests whether the extension has permission to inject into the given URI
@@ -6,8 +6,8 @@ import { extension } from './compat';
  * @returns `true` if the extension has sufficient permissions, `false` otherwise
  */
 export async function testInjectionUri(uri: string): Promise<boolean> {
-    if (extension.inIncognitoContext) {
-        if (!await extension.isAllowedIncognitoAccess()) {
+    if (compat.extension.inIncognitoContext) {
+        if (!await compat.extension.isAllowedIncognitoAccess()) {
             return false;
         }
     }
@@ -16,7 +16,7 @@ export async function testInjectionUri(uri: string): Promise<boolean> {
     // and Firefox into wss:// and ws:// URIs
     if (
         /^file:\/\//i.test(uri) &&
-        await extension.isAllowedFileSchemeAccess()
+        await compat.extension.isAllowedFileSchemeAccess()
     ) {
         return true;
     }
