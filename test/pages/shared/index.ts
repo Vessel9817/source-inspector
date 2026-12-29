@@ -5,7 +5,8 @@ import { mock, type MockModuleContext, type TestContext } from 'node:test';
 import { type BrowserName } from '../../../webpack/validators';
 export { ALLOWED_BROWSERS } from '../../../webpack/validators';
 
-// Doesn't actually need to be the default locale
+// Doesn't actually need to be the default locale,
+// just needs to contain all message keys
 const defaultLocale = {
     ...await import('../../../_locales/en/messages.json'),
     $schema: undefined // Ignore
