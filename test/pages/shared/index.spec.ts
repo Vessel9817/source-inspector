@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { describe, it, mock } from 'node:test';
-import { _getMessage, load, mockEnv } from '../shared';
+import { afterEach, describe, it, mock } from 'node:test';
+import { _getMessage, load, mockBrowser, mockEnv, unmockBrowser, unmockDOM } from '../shared';
 
 describe('Mocking utilities', () => {
     describe('_getMessage', () => {
@@ -28,40 +28,42 @@ describe('Mocking utilities', () => {
     });
 
     describe('mockEnv', () => {
-        it('proxies env imports', async (t) => {
-            // Cleanup
-            t.after(() => {
-                t.mock.restoreAll();
+        describe('proxies env imports', () => {
+            it('in the local test scope', async (t) => {
+                // Cleanup
+                t.after(() => {
+                    t.mock.restoreAll();
+                });
+
+                // Test
+                mockEnv({ NODE_ENV: 'abc' }, t);
+
+                const env = await load<typeof import('../../../src/pages/shared')>(import.meta.resolve('../../../src/pages/shared'));
+
+                assert.equal(
+                    env.NODE_ENV,
+                    'abc',
+                    'Mocked value failed to reach import'
+                );
             });
 
-            // Test
-            mockEnv({ NODE_ENV: 'abc' }, t);
+            it('in the global test scope', async (t) => {
+                // Cleanup
+                t.after(() => {
+                    mock.restoreAll();
+                });
 
-            const env = await load<typeof import('../../../src/pages/shared')>(import.meta.resolve('../../../src/pages/shared'));
+                // Test
+                mockEnv({ NODE_ENV: 'abc' });;
 
-            assert.equal(
-                env.NODE_ENV,
-                'abc',
-                'Mocked value failed to reach import'
-            );
-        });
+                const env = await load<typeof import('../../../src/pages/shared')>(import.meta.resolve('../../../src/pages/shared'));
 
-        it('mocks in the global scope', async (t) => {
-            // Cleanup
-            t.after(() => {
-                mock.restoreAll();
+                assert.equal(
+                    env.NODE_ENV,
+                    'abc',
+                    'Mocked value failed to reach import'
+                );
             });
-
-            // Test
-            mockEnv({ NODE_ENV: 'abc' });;
-
-            const env = await load<typeof import('../../../src/pages/shared')>(import.meta.resolve('../../../src/pages/shared'));
-
-            assert.equal(
-                env.NODE_ENV,
-                'abc',
-                'Mocked value failed to reach import'
-            );
         });
 
         it('mocks getMessage', async (t) => {
@@ -81,5 +83,61 @@ describe('Mocking utilities', () => {
                 'Unexpected mockup function'
             );
         });
+    });
+
+    describe('unmockBrowser', () => {
+        for (const globalVar of ['chrome', 'browser'] as (keyof typeof globalThis)[]) {
+            it(`unmocks ${globalVar} global`, (t) => {
+                // Cleanup
+                t.after(() => {
+                    Reflect.deleteProperty(globalThis, globalVar);
+                });
+
+                // @ts-expect-error Dummy value
+                globalThis[globalVar] = {};
+
+                // Test
+                unmockBrowser();
+                assert.equal(typeof globalThis[globalVar], 'undefined');
+            });
+        }
+    });
+
+    describe('unmockDOM', () => {
+        for (const globalVar of ['window', 'MutationObserver', 'Node'] as (keyof typeof globalThis)[]) {
+            it(`unmocks ${globalVar} global`, (t) => {
+                // Cleanup
+                t.after(() => {
+                    Reflect.deleteProperty(globalThis, globalVar);
+                });
+
+                // @ts-expect-error Dummy value
+                globalThis[globalVar] = {};
+
+                // Test
+                unmockDOM();
+                assert.equal(typeof globalThis[globalVar], 'undefined');
+            });
+        }
+    });
+
+    describe('mockBrowser', () => {
+        it('mocks chrome APIs', () => {
+            mockBrowser('chrome');
+
+            // Test
+            assert.equal(typeof globalThis.chrome.runtime.id, 'string');
+        });
+
+        it('mocks firefox APIs', () => {
+            mockBrowser('firefox');
+
+            // Test
+            assert.equal(typeof globalThis.browser.extension.isAllowedFileSchemeAccess, 'function');
+        });
+
+        afterEach(() => {
+            unmockBrowser();
+        })
     });
 });
