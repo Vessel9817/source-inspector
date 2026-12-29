@@ -20,6 +20,7 @@ import type {
     UpdateTextMsg
 } from '../popup/msgs';
 import { getMessage } from '../shared';
+import { runtime, Runtime } from '../shared/compat';
 import { type AttributeCacheEntry, updateAttributeCache } from './attributeCache';
 
 /**
@@ -81,7 +82,7 @@ const ADD_NODE_SUPPORTED_TYPES = new Set<Readonly<number>>([
     // ,Node['ENTITY_NODE']
     // ,Node['NOTATION_NODE']
 ]);
-let _connection: browser.runtime.Port | undefined;
+let _connection: Runtime.Port | undefined;
 let _observer: MutationObserver | undefined;
 const _elementMap = new WeakMap<Node, string>();
 const _attrMap = new WeakMap<Element, AttributeCacheEntry[]>();
@@ -448,14 +449,14 @@ function _disconnect(): void {
  * preventing new connections from being established
  */
 function _disconnectBackground(): void {
-    chrome.runtime.onConnect.removeListener(_onConnect);
+    runtime.onConnect.removeListener(_onConnect);
 }
 
 /**
  * The connection handler. Posts document updates to the popup.
  * @param connection The new connection
  */
-function _onConnect(connection: browser.runtime.Port): void {
+function _onConnect(connection: Runtime.Port): void {
     console.log(getMessage('script_connected', []));
 
     // Completing connection initialization
@@ -487,8 +488,8 @@ function _onConnect(connection: browser.runtime.Port): void {
  */
 function _connect(): void {
     // Notifying background we're ready to connect
-    chrome.runtime.onConnect.addListener(_onConnect);
-    chrome.runtime.sendMessage(chrome.runtime.id, {} as any);
+    runtime.onConnect.addListener(_onConnect);
+    void runtime.sendMessage(runtime.id, {} as any);
     console.log(getMessage('script_ready', []));
 
     // Removing listener after fixed timeout

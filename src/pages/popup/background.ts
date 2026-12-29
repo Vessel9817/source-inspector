@@ -1,7 +1,7 @@
 import { E_ALREADY_LOCKED, Mutex, tryAcquire } from 'async-mutex';
 import { getMessage } from '../shared';
 import { testInjectionUri } from '../shared/background';
-import { action } from '../shared/compat';
+import { action, runtime, Runtime } from '../shared/compat';
 import { type ConnectMsg } from './msgs';
 
 // Shared exports
@@ -59,10 +59,10 @@ class Popup {
         // Waiting for document listener to initialize
         function tabBroker(
             _msg: Readonly<any>,
-            sender: Readonly<browser.runtime.MessageSender>
+            sender: Readonly<Runtime.MessageSender>
         ): void {
-            if (sender.id === chrome.runtime.id && sender.tab?.id === tabId) {
-                chrome.runtime.onMessage.removeListener(tabBroker);
+            if (sender.id === runtime.id && sender.tab?.id === tabId) {
+                runtime.onMessage.removeListener(tabBroker);
                 clearTimeout(TIMEOUT);
 
                 console.log(
@@ -77,7 +77,7 @@ class Popup {
 
         // Ensuring garbage collection after fixed timeout
         const TIMEOUT = setTimeout(() => {
-            chrome.runtime.onMessage.removeListener(tabBroker);
+            runtime.onMessage.removeListener(tabBroker);
 
             console.error(
                 getMessage(
@@ -87,7 +87,7 @@ class Popup {
             );
         }, TIMEOUT_MS);
 
-        chrome.runtime.onMessage.addListener(tabBroker);
+        runtime.onMessage.addListener(tabBroker);
 
         // Injecting document listener into tab
         void chrome.scripting.executeScript({
@@ -110,13 +110,13 @@ class Popup {
     private static onWindowCreated(self: Popup, popupId: number): void {
         function windowBroker(
             _msg: Readonly<any>,
-            sender: Readonly<browser.runtime.MessageSender>
+            sender: Readonly<Runtime.MessageSender>
         ): void {
             if (
-                sender.id === chrome.runtime.id &&
+                sender.id === runtime.id &&
                 sender.tab?.id === popupId
             ) {
-                chrome.runtime.onMessage.removeListener(windowBroker);
+                runtime.onMessage.removeListener(windowBroker);
                 clearTimeout(TIMEOUT);
 
                 console.log(
@@ -130,11 +130,11 @@ class Popup {
         }
 
         // Waiting for popup to initialize
-        chrome.runtime.onMessage.addListener(windowBroker);
+        runtime.onMessage.addListener(windowBroker);
 
         // Ensuring garbage collection after fixed timeout
         const TIMEOUT = setTimeout(() => {
-            chrome.runtime.onMessage.removeListener(windowBroker);
+            runtime.onMessage.removeListener(windowBroker);
 
             console.error(
                 getMessage(
@@ -156,7 +156,7 @@ class Popup {
             // Chrome and Firefox
             chrome.windows.create(
                 {
-                    url: chrome.runtime.getURL('popup.html'),
+                    url: runtime.getURL('popup.html'),
                     type: 'popup'
                 },
                 (popup) => {
@@ -170,7 +170,7 @@ class Popup {
             // Firefox for Android
             chrome.tabs.create(
                 {
-                    url: chrome.runtime.getURL('popup.html')
+                    url: runtime.getURL('popup.html')
                 },
                 (tab) => {
                     if (tab.id !== undefined) {

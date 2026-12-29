@@ -7,3 +7,17 @@ import { BROWSER } from '.';
 export const action = BROWSER === 'chrome'
     ? chrome.action
     : browser.browserAction;
+
+export const runtime = {
+    id: chrome.runtime.id,
+    getURL: chrome.runtime.getURL,
+    onConnect: chrome.runtime.onConnect,
+    onMessage: chrome.runtime.onMessage,
+    sendMessage: chrome.runtime.sendMessage,
+};
+
+export namespace Runtime {
+    export interface Port extends browser.runtime.Port {}
+
+    export interface MessageSender extends browser.runtime.MessageSender {}
+}
