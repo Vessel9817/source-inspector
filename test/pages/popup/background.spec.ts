@@ -11,11 +11,6 @@ describe('popup background script', () => {
 
             it('closes connection on timeout', async (t) => {
                 // Mockups
-                t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
-                mockEnv({ BROWSER }, t);
-
-                const compat = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
-
                 function addListener(
                     listener: (
                         tab: browser.tabs.Tab,
@@ -33,9 +28,17 @@ describe('popup background script', () => {
                     });
                 };
 
+                if (BROWSER === 'chrome') {
+                    globalThis.chrome.action.onClicked.addListener = addListener;
+                }
+                else {
+                    globalThis.browser.browserAction.onClicked.addListener = addListener;
+                }
+
                 const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
 
-                compat.action.onClicked.addListener = addListener;
+                t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
+                mockEnv({ BROWSER }, t);
 
                 // Test
                 const { default: registerPopup } = await load<typeof import('../../../src/pages/popup/background')>('../../../src/pages/popup/background');
