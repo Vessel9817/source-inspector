@@ -30,6 +30,12 @@ export const scripting = {
     ExecutionWorld: chrome.scripting.ExecutionWorld,
 };
 
+export const extension = {
+    inIncognitoContext: chrome.extension.inIncognitoContext,
+    isAllowedIncognitoAccess: browser.extension.isAllowedIncognitoAccess,
+    isAllowedFileSchemeAccess: browser.extension.isAllowedFileSchemeAccess,
+};
+
 export namespace Runtime {
     export interface Port extends browser.runtime.Port {}
 
