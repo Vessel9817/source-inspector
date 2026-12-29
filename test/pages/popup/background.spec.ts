@@ -5,16 +5,17 @@ import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '../
 describe('popup background script', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
         describe(BROWSER, () => {
-            let compat: typeof import('../../../src/pages/shared/compat');
-
             beforeEach(async () => {
                 mockBrowser(BROWSER);
-
-                compat = await load('../../../src/pages/shared/compat');
             });
 
             it('closes connection on timeout', async (t) => {
                 // Mockups
+                t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
+                mockEnv({ BROWSER }, t);
+
+                const compat = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
+
                 function addListener(
                     listener: (
                         tab: browser.tabs.Tab,
@@ -35,8 +36,6 @@ describe('popup background script', () => {
                 const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
 
                 compat.action.onClicked.addListener = addListener;
-                t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
-                mockEnv({ BROWSER }, t);
 
                 // Test
                 const { default: registerPopup } = await load<typeof import('../../../src/pages/popup/background')>('../../../src/pages/popup/background');
