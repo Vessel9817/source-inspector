@@ -34,10 +34,20 @@ describe('content script', () => {
 
             it('closes connection on timeout', async (t) => {
                 // Mockups
-                const cleanup = t.mock.method(globalThis.chrome.runtime.onConnect, 'removeListener');
-
-                t.mock.timers.enable({ apis: ['setTimeout'] });
                 mockEnv({ BROWSER: BROWSER }, t);
+
+                const { default: compat } = await import('../../../src/pages/shared/compat');
+                const cleanup = t.mock.method(compat.runtime.onConnect, 'removeListener')
+
+                t.mock.module(
+                    import.meta.resolve('../../../src/pages/shared/compat'),
+                    {
+                        exports: {
+                            default: compat
+                        }
+                    }
+                );
+                t.mock.timers.enable({ apis: ['setTimeout'] });
 
                 // Test
                 await load<typeof import('../../../src/pages/content')>('../../../src/pages/content');
