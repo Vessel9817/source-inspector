@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { ALLOWED_BROWSERS, load, mockBrowser, unmockBrowser } from '.';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '.';
 
 describe('cross-browser compatibility utilities', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
@@ -11,6 +11,8 @@ describe('cross-browser compatibility utilities', () => {
 
             it('shims the Actions API', async (t) => {
                 // Mockups
+                mockEnv({ BROWSER }, t);
+
                 let addListener;
 
                 if (BROWSER === 'chrome') {
@@ -21,8 +23,6 @@ describe('cross-browser compatibility utilities', () => {
                 }
 
                 // Test
-                // TODO Why is `compat` receiving `typeof BROWSER === 'undefined'`?
-                // Globals are set and passed appropriately
                 const compat = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
 
                 compat.action.onClicked.addListener((...args) => {});
