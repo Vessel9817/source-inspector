@@ -18,7 +18,7 @@ const defaultLocale = {
  * @param substitutions The text to substitute
  * @returns A blank message
  */
-const getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (messageName, substitutions) => {
+export const _getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (messageName, substitutions) => {
     assert.ok(
         messageName in defaultLocale,
         `Locale message for key "${messageName}" missing`
@@ -49,7 +49,7 @@ export function mockEnv(
         import.meta.resolve('../../../src/pages/shared'),
         {
             exports: {
-                getMessage,
+                getMessage: _getMessage,
                 ...exports
             }
         }
@@ -120,7 +120,7 @@ export function mockBrowser(browserName: BrowserName): void {
              * Minimum Firefox version: *45
              * Minimum Firefox for Android version: 48
              */
-            getMessage
+            getMessage: _getMessage
         },
         /**
          * Minimum Chrome version: 22
