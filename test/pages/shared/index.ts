@@ -32,6 +32,12 @@ const getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (me
     return '';
 };
 
+/**
+ * Mocks the shared env module with test APIs.
+ * Inherits default values of environment variables.
+ * @param exports APIs or environment variables to override
+ * @param t The test context, for mocking APIs
+ */
 export function mockEnv(
     exports?: Partial<typeof import('../../../src/pages/shared')>,
     t?: TestContext
@@ -47,6 +53,10 @@ export function mockEnv(
     );
 }
 
+/**
+ * Load a module. Useful for reloading modules after external module mockups.
+ * @param path The module path
+ */
 export async function load<T>(path: Readonly<string>): Promise<T> {
     // Query string invalidates module cache
     return await import(`${path}?${crypto.randomUUID()}`);

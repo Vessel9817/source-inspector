@@ -31,15 +31,10 @@ describe('popup background script', () => {
                     });
                 };
 
-                if (BROWSER === 'chrome') {
-                    globalThis.chrome.action.onClicked.addListener = addListener;
-                }
-                else {
-                    globalThis.browser.browserAction.onClicked.addListener = addListener;
-                }
-
+                const compat = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
                 const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
 
+                compat.action.onClicked.addListener = addListener;
                 t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
                 mockEnv({ BROWSER }, t);
 
