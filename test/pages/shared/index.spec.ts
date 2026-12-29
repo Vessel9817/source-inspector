@@ -70,7 +70,7 @@ describe('Mocking utilities', () => {
             it('in the global test scope', async (t) => {
                 // Cleanup
                 t.after(() => {
-                    t.mock.reset();
+                    mock.reset();
                     mock.restoreAll();
                 });
 
