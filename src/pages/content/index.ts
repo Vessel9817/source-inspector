@@ -5,7 +5,7 @@
  */
 
 import { v4 as uuid } from 'uuid';
-import { TIMEOUT_MS } from '../popup/background';
+import { TIMEOUT_MS } from '../background/popup';
 import type {
     ConnectMsg,
     PopupMsg,

@@ -1,5 +1,5 @@
-import registerPopup from '../popup/background';
 import { getMessage } from '../shared';
+import registerPopup from './popup';
 
 class Background {
     /**

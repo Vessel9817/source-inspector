@@ -2,7 +2,7 @@ import { E_ALREADY_LOCKED, Mutex, tryAcquire } from 'async-mutex';
 import { getMessage } from '../shared';
 import { testInjectionUri } from '../shared/background';
 import compat, { type Compat } from '../shared/compat';
-import { type ConnectMsg } from './msgs';
+import { type ConnectMsg } from '../popup/msgs';
 
 // Shared exports
 export const TIMEOUT_MS = 5_000;

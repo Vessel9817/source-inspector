@@ -47,7 +47,7 @@ describe('popup background script', () => {
                 t.mock.timers.enable({ apis: ['setTimeout'] });
 
                 // Test
-                const { default: registerPopup } = await load<typeof import('../../../src/pages/popup/background')>('../../../src/pages/popup/background');
+                const { default: registerPopup } = await load<typeof import('../../../src/pages/background/popup')>('../../../src/pages/background/popup');
 
                 registerPopup();
             });
