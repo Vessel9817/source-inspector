@@ -1,7 +1,7 @@
 import { E_ALREADY_LOCKED, Mutex, tryAcquire } from 'async-mutex';
 import { getMessage } from '../shared';
 import { testInjectionUri } from '../shared/background';
-import { action, runtime, Runtime, tabs, Tabs } from '../shared/compat';
+import { action, runtime, Runtime, tabs, Tabs, scripting } from '../shared/compat';
 import { type ConnectMsg } from './msgs';
 
 // Shared exports
@@ -90,14 +90,14 @@ class Popup {
         runtime.onMessage.addListener(tabBroker);
 
         // Injecting document listener into tab
-        void chrome.scripting.executeScript({
+        void scripting.executeScript({
             target: {
                 tabId,
                 // allFrames: true
             },
             injectImmediately: true,
             files: ['content/index.js'],
-            world: chrome.scripting.ExecutionWorld.ISOLATED
+            world: scripting.ExecutionWorld.ISOLATED
         });
     }
 

@@ -25,6 +25,11 @@ export const tabs = {
     sendMessage: chrome.tabs.sendMessage,
 };
 
+export const scripting = {
+    executeScript: chrome.scripting.executeScript,
+    ExecutionWorld: chrome.scripting.ExecutionWorld,
+};
+
 export namespace Runtime {
     export interface Port extends browser.runtime.Port {}
 
