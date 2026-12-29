@@ -1,14 +1,18 @@
 import assert from 'node:assert';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { ALLOWED_BROWSERS, mockBrowser, unmockBrowser } from '.';
-import * as background from '../../../src/pages/shared/background';
+import { ALLOWED_BROWSERS, load, mockBrowser, unmockBrowser } from '.';
 
 describe('background commons', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
         describe(BROWSER, () => {
             describe('testInjectionUri', () => {
-                beforeEach(() => {
+                let background: typeof import('../../../src/pages/shared/background');
+
+                beforeEach(async () => {
+
                     mockBrowser(BROWSER);
+
+                    background = await load('../../../src/pages/shared/background');
                 });
 
                 it('passes with HTTP URLs', async () => {
