@@ -12,23 +12,23 @@ describe('cross-browser compatibility utilities', () => {
                 mockBrowser(BROWSER);
             });
 
-            it('closes connection on timeout', async (t) => {
+            it('shims the Actions API', async (t) => {
                 // Mockups
-                const action = Symbol();
+                let action;
 
                 if (BROWSER === 'chrome') {
-                    // @ts-expect-error Dummy value
-                    globalThis.chrome.action = action;
+                    action = t.mock.method(globalThis.chrome.action.onClicked, 'addListener');
                 }
                 else {
-                    // @ts-expect-error Dummy value
-                    globalThis.browser.browserAction = action;
+                    action = t.mock.method(globalThis.browser.browserAction.onClicked, 'addListener');
                 }
 
                 // Test
-                const compat = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
+                const compat = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
 
-                assert.ok(Object.is(compat.action, action));
+                compat.action.onClicked.addListener((...args) => {});
+
+                assert.equal(action.mock.callCount(), 1, 'Unexpected action shim');
             });
 
             afterEach(() => {

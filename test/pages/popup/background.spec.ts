@@ -8,8 +8,12 @@ import { ALLOWED_BROWSERS } from '../../../webpack/validators';
 describe('popup background script', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
         describe(BROWSER, () => {
-            beforeEach(() => {
+            let compat: typeof import('../../../src/pages/shared/compat');
+
+            beforeEach(async () => {
                 mockBrowser(BROWSER);
+
+                compat = await load('../../../src/pages/shared/compat');
             });
 
             it('closes connection on timeout', async (t) => {
@@ -31,7 +35,6 @@ describe('popup background script', () => {
                     });
                 };
 
-                const compat = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
                 const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
 
                 compat.action.onClicked.addListener = addListener;

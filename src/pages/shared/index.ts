@@ -175,6 +175,3 @@ export function generateRoot(): Root {
     
     return createRoot(container);
 }
-
-// Listed at the end to prevent potential cyclic imports
-export * as compat from './compat';
