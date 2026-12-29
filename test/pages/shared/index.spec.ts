@@ -30,7 +30,6 @@ describe('Mocking utilities', () => {
             // Cleanup
             t.after(() => {
                 t.mock.reset();
-                t.mock.restoreAll();
             });
 
             // Test
@@ -52,7 +51,6 @@ describe('Mocking utilities', () => {
                 // Cleanup
                 t.after(() => {
                     t.mock.reset();
-                    t.mock.restoreAll();
                 });
 
                 // Test
@@ -71,7 +69,6 @@ describe('Mocking utilities', () => {
                 // Cleanup
                 t.after(() => {
                     mock.reset();
-                    mock.restoreAll();
                 });
 
                 // Test
@@ -90,7 +87,6 @@ describe('Mocking utilities', () => {
                 // Cleanup
                 t.after(() => {
                     t.mock.reset();
-                    t.mock.restoreAll();
                 });
 
                 // Test
@@ -109,7 +105,6 @@ describe('Mocking utilities', () => {
                 // Cleanup
                 t.after(() => {
                     t.mock.reset();
-                    t.mock.restoreAll();
                 });
 
                 // Test
@@ -129,7 +124,6 @@ describe('Mocking utilities', () => {
             // Cleanup
             t.after(() => {
                 t.mock.reset();
-                t.mock.restoreAll();
             });
 
             // Test
