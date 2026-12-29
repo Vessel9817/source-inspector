@@ -29,6 +29,7 @@ describe('Mocking utilities', () => {
         it('resolves module paths', async (t) => {
             // Cleanup
             t.after(() => {
+                t.mock.reset();
                 t.mock.restoreAll();
             });
 
@@ -50,6 +51,7 @@ describe('Mocking utilities', () => {
             it('in the local test scope', async (t) => {
                 // Cleanup
                 t.after(() => {
+                    t.mock.reset();
                     t.mock.restoreAll();
                 });
 
@@ -68,6 +70,7 @@ describe('Mocking utilities', () => {
             it('in the global test scope', async (t) => {
                 // Cleanup
                 t.after(() => {
+                    t.mock.reset();
                     mock.restoreAll();
                 });
 
@@ -86,6 +89,7 @@ describe('Mocking utilities', () => {
             it('as direct module exports', async (t) => {
                 // Cleanup
                 t.after(() => {
+                    t.mock.reset();
                     t.mock.restoreAll();
                 });
 
@@ -104,6 +108,7 @@ describe('Mocking utilities', () => {
             it('as module dependencies', async (t) => {
                 // Cleanup
                 t.after(() => {
+                    t.mock.reset();
                     t.mock.restoreAll();
                 });
 
@@ -123,6 +128,7 @@ describe('Mocking utilities', () => {
         it('mocks getMessage', async (t) => {
             // Cleanup
             t.after(() => {
+                t.mock.reset();
                 t.mock.restoreAll();
             });
 
