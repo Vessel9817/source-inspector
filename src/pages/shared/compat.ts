@@ -20,8 +20,17 @@ export const i18n = {
     getMessage: chrome.i18n.getMessage,
 };
 
+export const tabs = {
+    create: chrome.tabs.create,
+    sendMessage: chrome.tabs.sendMessage,
+};
+
 export namespace Runtime {
     export interface Port extends browser.runtime.Port {}
 
     export interface MessageSender extends browser.runtime.MessageSender {}
+}
+
+export namespace Tabs {
+    export interface Tab extends browser.tabs.Tab {}
 }

@@ -1,7 +1,7 @@
 import { E_ALREADY_LOCKED, Mutex, tryAcquire } from 'async-mutex';
 import { getMessage } from '../shared';
 import { testInjectionUri } from '../shared/background';
-import { action, runtime, Runtime } from '../shared/compat';
+import { action, runtime, Runtime, tabs, Tabs } from '../shared/compat';
 import { type ConnectMsg } from './msgs';
 
 // Shared exports
@@ -45,7 +45,7 @@ class Popup {
                 tabId: this.tabId
             };
 
-            void chrome.tabs.sendMessage(this.popupId, msg);
+            void tabs.sendMessage(this.popupId, msg);
         }
     }
 
@@ -168,7 +168,7 @@ class Popup {
         }
         else {
             // Firefox for Android
-            chrome.tabs.create(
+            tabs.create(
                 {
                     url: runtime.getURL('popup.html')
                 },
@@ -185,7 +185,7 @@ class Popup {
      * Initializes the popup to inspect the given tab's document source
      * @param tab The tab to inspect
      */
-    private static async tryCreatingPopup(tab: browser.tabs.Tab): Promise<void> {
+    private static async tryCreatingPopup(tab: Tabs.Tab): Promise<void> {
         if (
             tab.id != null &&
             tab.url != null &&
