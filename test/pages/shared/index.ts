@@ -1,6 +1,9 @@
 import assert from 'node:assert';
 import { mock, type MockModuleContext, type TestContext } from 'node:test';
+
+// Be VERY intentional about importing from outside src/ and test/
 import { type BrowserName } from '../../../webpack/validators';
+export { ALLOWED_BROWSERS } from '../../../webpack/validators';
 
 // Doesn't actually need to be the default locale
 const defaultLocale = {

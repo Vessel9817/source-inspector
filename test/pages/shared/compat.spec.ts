@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { load, mockBrowser, unmockBrowser } from '../shared';
-
-// Be VERY intentional about importing from outside src/ and test/
-import { ALLOWED_BROWSERS } from '../../../webpack/validators';
+import { ALLOWED_BROWSERS, load, mockBrowser, unmockBrowser } from '.';
 
 describe('cross-browser compatibility utilities', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {

@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import { updateAttributeCache } from '../../../src/pages/content/attributeCache';
-import { load, mockBrowser, mockDOM, mockEnv, unmockBrowser, unmockDOM } from '../shared';
-
-// Be VERY intentional about importing from outside src/ and test/
-import { ALLOWED_BROWSERS } from '../../../webpack/validators';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockDOM, mockEnv, unmockBrowser, unmockDOM } from '../shared';
 
 describe('content script', () => {
     beforeEach(() => {
