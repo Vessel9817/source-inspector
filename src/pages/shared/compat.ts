@@ -2,12 +2,11 @@
  * Cross-browser compatibility utilities
  */
 
-import { BROWSER } from '.';
-
+/**
+ * Not available in content scripts
+ */
 const action = {
-    onClicked: BROWSER === 'chrome'
-        ? chrome.action.onClicked
-        : browser.browserAction.onClicked,
+    onClicked: (browser.browserAction ?? chrome.action)?.onClicked,
 };
 
 const runtime = {
