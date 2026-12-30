@@ -68,7 +68,6 @@ export async function load<T>(path: Readonly<string>): Promise<T> {
 
 /**
  * Mocks extension globals with no-op APIs and dummy values.
- * @implNote APIs and objects are partial. Any new APIs used should be added.
  * @see {@link unmockBrowser}
  */
 export function mockBrowser(browserName: BrowserName): void {
@@ -76,179 +75,56 @@ export function mockBrowser(browserName: BrowserName): void {
 
     // General extension APIs
     globalThis.browser = {
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 45
-         */
         extension: {
-            /**
-             * Minimum Chrome version: 12
-             * Minimum Firefox version: *48
-             * Minimum Firefox for Android version: *48
-             */
             isAllowedFileSchemeAccess: (...args) => Promise.resolve(false),
-            /**
-             * Minimum Chrome version: 12
-             * Minimum Firefox version: 48
-             * Minimum Firefox for Android version: 48
-             */
             isAllowedIncognitoAccess: (...args) => Promise.resolve(false)
         }
     } as typeof browser;
     globalThis.chrome = {
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: *45
-         */
         extension: {
-            /**
-             * Minimum Chrome version: 7
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             inIncognitoContext: false
         },
-        /**
-         * Minimum Chrome version: 17
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 48
-         */
         i18n: {
-            /**
-             * Minimum Chrome version: 17
-             * Minimum Firefox version: *45
-             * Minimum Firefox for Android version: 48
-             */
             getMessage: _getMessage
         },
-        /**
-         * Minimum Chrome version: 22
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 48
-         */
         runtime: {
-            /**
-             * Minimum Chrome version: 22
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
+            id,
             getURL: (path) => {
                 return browserName === 'chrome'
                     ? `chrome-extension://${id}/${path}`
                     : `moz-extension://${id}/${path}`
             },
-            /**
-             * Minimum Chrome version: 22
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
-            id,
-            /**
-             * Minimum Chrome version: 26
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             onConnect: {
                 addListener: (...args) => {},
                 removeListener: (...args) => {}
             },
-            /**
-             * Minimum Chrome version: 26
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             onMessage: {
                 addListener: (...args) => {},
                 removeListener: (...args) => {}
             },
-            /**
-             * Minimum Chrome version: 26
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             sendMessage: (...args) => {}
         },
-        /**
-         * Minimum Chrome version: *88
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 102
-         */
         scripting: {
-            /**
-             * Minimum Chrome version: 102
-             * Minimum Firefox version: 102
-             * Minimum Firefox for Android version: 102
-             */
             ExecutionWorld: {
-                /**
-                 * Minimum Chrome version: 102
-                 * Minimum Firefox version: 102
-                 * Minimum Firefox for Android version: 102
-                 */
                 ISOLATED: 'isolated' as const,
             } as unknown,
-            /**
-             * Minimum Chrome version: *102
-             * Minimum Firefox version: *102
-             * Minimum Firefox for Android version: *102
-             */
             executeScript: (...args) => {},
         },
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 54
-         */
         tabs: {
-            /**
-             * Minimum Chrome version: *5
-             * Minimum Firefox version: *45
-             * Minimum Firefox for Android version: *54
-             */
             connect: (...args) => {
                 return {
-                    /**
-                     * Minimum Chrome version: 26
-                     * Minimum Firefox version: 45
-                     * Minimum Firefox for Android version: 48
-                     */
                     disconnect: () => {},
-                    /**
-                     * Minimum Chrome version: 26
-                     * Minimum Firefox version: 45
-                     * Minimum Firefox for Android version: 48
-                     */
                     onDisconnect: {
                         addListener: () => {}
                     },
-                    /**
-                     * Minimum Chrome version: 26
-                     * Minimum Firefox version: 45
-                     * Minimum Firefox for Android version: 48
-                     */
                     onMessage: {
                         addListener: () => {}
                     }
                 } as unknown;
             },
-            /**
-             * Minimum Chrome version: *20
-             * Minimum Firefox version: *45
-             * Minimum Firefox for Android version: *54
-             */
             sendMessage: (...args) => {}
         },
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         */
         windows: {
-            /**
-             * Minimum Chrome version: *5
-             * Minimum Firefox version: *52
-             */
             create: (...args) => {}
         }
     } as typeof chrome;
@@ -258,13 +134,7 @@ export function mockBrowser(browserName: BrowserName): void {
         // MV3
         globalThis.chrome = {
             ...globalThis.chrome,
-            /**
-             * Minimum Chrome version: 88
-             */
             action: {
-                /**
-                 * Minimum Chrome version: 88
-                 */
                 onClicked: {
                     addListener: (...args) => {}
                 }
@@ -275,15 +145,7 @@ export function mockBrowser(browserName: BrowserName): void {
         // MV2
         globalThis.browser = {
             ...globalThis.browser,
-            /**
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 55
-             */
             browserAction: {
-                /**
-                 * Minimum Firefox version: *45
-                 * Minimum Firefox for Android version: *55
-                 */
                 onClicked: {
                     addListener: (...args) => {}
                 }
