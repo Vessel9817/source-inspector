@@ -1,4 +1,4 @@
-import { type Pattern } from 'copy-webpack-plugin';
+import type { Pattern } from 'copy-webpack-plugin';
 import path from 'node:path';
 import {
     BROWSER,

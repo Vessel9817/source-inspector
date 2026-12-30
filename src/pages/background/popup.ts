@@ -1,5 +1,5 @@
 import { E_ALREADY_LOCKED, Mutex, tryAcquire } from 'async-mutex';
-import { type ConnectMsg } from '../popup/msgs';
+import type { ConnectMsg } from '../popup/msgs';
 import { getMessage } from '../shared';
 import { testInjectionUri } from '../shared/background';
 import compat, { type Compat } from '../shared/compat';
