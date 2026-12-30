@@ -1,21 +1,23 @@
 import { createRoot, type Root } from 'react-dom/client';
+// Be wary of circular imports
+import compat from './compat';
 // Be VERY intentional about importing from outside src/
 import type { BrowserName } from '../../../webpack/validators';
 
 /**
  * Used to differentiate between multi-environment configurations
- */
+*/
 export const NODE_ENV = process.env.NODE_ENV;
 
 /**
  * `true` when the extension is run in production mode, `false` otherwise
- */
+*/
 export const IS_PRODUCTION = NODE_ENV === 'production';
 
 /**
  * The browser name this extension was built for.
  * Helps designate browser-specific behavior.
- */
+*/
 export const BROWSER = process.env.BROWSER as BrowserName;
 
 export function getMessage(
@@ -159,7 +161,7 @@ export function getMessage(
     messageName: keyof typeof import('../../../_locales/en/messages.json'),
     substitutions: string[]
 ): string {
-    return chrome.i18n.getMessage(messageName, substitutions);
+    return compat.i18n.getMessage(messageName, substitutions);
 }
 
 /**

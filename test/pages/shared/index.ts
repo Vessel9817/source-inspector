@@ -1,8 +1,12 @@
 import assert from 'node:assert';
 import { mock, type MockModuleContext, type TestContext } from 'node:test';
-import { type BrowserName } from '../../../webpack/validators';
 
-// Doesn't actually need to be the default locale
+// Be VERY intentional about importing from outside src/ and test/
+import { type BrowserName } from '../../../webpack/validators';
+export { ALLOWED_BROWSERS } from '../../../webpack/validators';
+
+// Doesn't actually need to be the default locale,
+// just needs to contain all message keys
 const defaultLocale = {
     ...await import('../../../_locales/en/messages.json'),
     $schema: undefined // Ignore
@@ -15,7 +19,7 @@ const defaultLocale = {
  * @param substitutions The text to substitute
  * @returns A blank message
  */
-const getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (messageName, substitutions) => {
+export const _getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (messageName, substitutions) => {
     assert.ok(
         messageName in defaultLocale,
         `Locale message for key "${messageName}" missing`
@@ -32,6 +36,12 @@ const getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (me
     return '';
 };
 
+/**
+ * Mocks the shared env module with test APIs.
+ * Inherits default values of environment variables.
+ * @param exports APIs or environment variables to override
+ * @param t The test context, for mocking APIs
+ */
 export function mockEnv(
     exports?: Partial<typeof import('../../../src/pages/shared')>,
     t?: TestContext
@@ -40,13 +50,17 @@ export function mockEnv(
         import.meta.resolve('../../../src/pages/shared'),
         {
             exports: {
-                getMessage,
+                getMessage: _getMessage,
                 ...exports
             }
         }
     );
 }
 
+/**
+ * Load a module. Useful for reloading modules after external module mockups.
+ * @param path The module path
+ */
 export async function load<T>(path: Readonly<string>): Promise<T> {
     // Query string invalidates module cache
     return await import(`${path}?${crypto.randomUUID()}`);
@@ -107,7 +121,7 @@ export function mockBrowser(browserName: BrowserName): void {
              * Minimum Firefox version: *45
              * Minimum Firefox for Android version: 48
              */
-            getMessage
+            getMessage: _getMessage
         },
         /**
          * Minimum Chrome version: 22
