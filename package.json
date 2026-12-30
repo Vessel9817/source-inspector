@@ -12,6 +12,7 @@
     },
     "scripts": {
         "test": "tsx --experimental-test-module-mocks --test \"test/**/*.spec.ts\"",
+        "test:coverage": "tsx --experimental-test-coverage --experimental-test-module-mocks --test \"test/**/*.spec.ts\"",
         "build": "tsx webpack/cli/index.ts build",
         "start-helper": "tsx webpack/server/index.ts",
         "start:chrome:dev": "nodemon --config nodemon/chrome/nodemon.dev.json",
