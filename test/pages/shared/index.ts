@@ -195,14 +195,14 @@ export function mockDOM(): void {
      * Minimum Firefox version: 14
      * Minimum Firefox for Android version: 14
      */
-    const MutationObserver = Object.create({});
+    const _MutationObserver = Object.create({});
 
     /**
      * Minimum Chrome version: 26*
      * Minimum Firefox version: 14*
      * Minimum Firefox for Android version: 14
      */
-    MutationObserver.constructor = (callback: MutationCallback) => {
+    _MutationObserver.constructor = (callback: MutationCallback) => {
         return {
             /**
              * Minimum Chrome version: 18
@@ -219,88 +219,88 @@ export function mockDOM(): void {
         };
     };
 
-    globalThis.MutationObserver = MutationObserver;
+    globalThis.MutationObserver = _MutationObserver;
 
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    const Node = Object.create({});
+    const _Node = Object.create({});
 
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ELEMENT_NODE = 1;
+    _Node.ELEMENT_NODE = 1;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ATTRIBUTE_NODE = 2;
+    _Node.ATTRIBUTE_NODE = 2;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.TEXT_NODE = 3;
+    _Node.TEXT_NODE = 3;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.CDATA_SECTION_NODE = 4;
+    _Node.CDATA_SECTION_NODE = 4;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ENTITY_REFERENCE_NODE = 5;
+    _Node.ENTITY_REFERENCE_NODE = 5;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ENTITY_NODE = 6;
+    _Node.ENTITY_NODE = 6;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.PROCESSING_INSTRUCTION_NODE = 7;
+    _Node.PROCESSING_INSTRUCTION_NODE = 7;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.COMMENT_NODE = 8;
+    _Node.COMMENT_NODE = 8;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.DOCUMENT_NODE = 9;
+    _Node.DOCUMENT_NODE = 9;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.DOCUMENT_TYPE_NODE = 10;
+    _Node.DOCUMENT_TYPE_NODE = 10;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.DOCUMENT_FRAGMENT_NODE = 11;
+    _Node.DOCUMENT_FRAGMENT_NODE = 11;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.NOTATION_NODE = 12;
-    globalThis.Node = Node;
+    _Node.NOTATION_NODE = 12;
+    globalThis.Node = _Node;
 }
 
 /**
