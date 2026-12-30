@@ -122,6 +122,7 @@ export function mockBrowser(browserName: BrowserName): void {
                     }
                 } as unknown;
             },
+            create: (...args) => {},
             sendMessage: (...args) => {}
         },
         windows: {

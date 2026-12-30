@@ -107,6 +107,11 @@ const compat = {
          * Minimum Firefox for Android version: *54
          */
         connect: chrome.tabs.connect,
+        /**
+         * Minimum Chrome version: *5
+         * Minimum Firefox version: *45
+         * Minimum Firefox for Android version: *54
+         */
         create: chrome.tabs.create,
         /**
          * Minimum Chrome version: *20
