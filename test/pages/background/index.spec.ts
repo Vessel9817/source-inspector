@@ -11,11 +11,9 @@ describe('background script', () => {
             import.meta.resolve('../../../src/pages/background/popup'),
             {
                 exports: {
-                    default: t.mock.fn(
-                        () => {
-                            calls++;
-                        }
-                    )
+                    default: () => {
+                        calls++;
+                    }
                 }
             }
         );
