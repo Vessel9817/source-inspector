@@ -22,7 +22,7 @@ describe('background script', () => {
 
         // Test
         mockEnv({}, t);
-        await load('../../../src/pages/background');
+        await load<typeof import('../../../src/pages/background')>('../../../src/pages/background');
         assert.equal(calls, 1);
     });
 });
