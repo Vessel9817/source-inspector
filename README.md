@@ -120,10 +120,7 @@ and possibly more, depending on your browser.
 
 ## How It Works
 
-If you want evidence towards our claim of being "undetectable", or you're
-curious about the project's inner workings, this is the section for you.
-
-This extension is divided into three parts:
+This extension is divided into three components:
 
 ### Popup
 
@@ -132,16 +129,25 @@ that opens.
 
 ### Background
 
-This is the internal event handler for any protected extension functions, such
-as opening the popup. It also passes events between the popup and content
-script.
+This is the internal event handler for any protected extension functions.
+It's also used to pass events between the popup and content script.
 
 ### Content Script
 
 This is a script that's "injected" into the page you're attempting to inspect.
 Basically, it's run alongside the page and has access to the page's source.
-If our extension wasn't trying to be undetectable, we could use this to modify
-the page, such as with ad blocking.
+For example, we could use this to modify the page- like with ad blocking.
+In reality, we only read from the page's contents, never write.
+
+### Program flow
+
+Below is a high-level overview of how the inspector operates, from clicking
+the extension icon to HTML appearing in the popup.
+
+![The background script creates a popup and injects the content script, they both reply when they're ready, and then the background tells the popup how to connect to the content script. Once connected, the content script is free to post updates for rendering in the popup.](./inspection_flow.png)
+
+The bulk of the inspector's logic is in the content script, as it needs to
+collect and send as much information as it can to the popup for rendering.
 
 ## Design Flaws
 
