@@ -84,7 +84,16 @@ const compat = {
          * Minimum Firefox version: 45
          * Minimum Firefox for Android version: 48
          */
-        sendMessage: chrome.runtime.sendMessage,
+        sendMessage<M = any, R = any>(
+            extensionId: string | undefined | null,
+            message: M,
+            options?: chrome.runtime.MessageOptions,
+        ): Promise<R> {
+            // Currently, Firefox can only have one async sender/receiver
+            return new Promise((resolve) => {
+                chrome.runtime.sendMessage(extensionId, message, options, resolve)
+            });
+        },
     },
     scripting: {
         /**

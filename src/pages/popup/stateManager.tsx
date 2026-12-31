@@ -1,6 +1,7 @@
 import { Mutex, withTimeout } from 'async-mutex';
 import React, { createContext, ReactNode } from 'react';
-import { BROWSER, getMessage } from '../shared';
+import { getMessage } from '../shared';
+import compat, { type Compat } from '../shared/compat';
 import type { StoredVirtualNodeProps } from './base';
 import type {
     StoredVirtualAttributeProps,
@@ -39,7 +40,7 @@ export class PopupManager {
     private readonly generateDocument;
     private readonly queueMessage;
     private readonly onDisconnect;
-    private newConnection: browser.runtime.Port | undefined;
+    private newConnection: Compat.Runtime.Port | undefined;
 
     private readonly queueLock: Mutex;
     /**
@@ -80,17 +81,11 @@ export class PopupManager {
      * Notifies the background page that the popup is ready to connect
      */
     public connect(): Promise<void> {
-        chrome.runtime.onMessage.addListener(this.generateDocument);
+        compat.runtime.onMessage.addListener(this.generateDocument);
 
         const msg: any = {};
 
-        // `browser` can only have one async sender/receiver,
-        // so we wrap a syncronous sender and use an async receiver
-        return BROWSER == 'chrome'
-            ? chrome.runtime.sendMessage(chrome.runtime.id, msg)
-            : new Promise((resolve) => {
-                chrome.runtime.sendMessage(chrome.runtime.id, msg, resolve)
-            });
+        return compat.runtime.sendMessage(compat.runtime.id, msg);
     }
 
     /**
@@ -98,7 +93,7 @@ export class PopupManager {
      * @param tabId The tab ID of the inspected tab
      */
     private _connectTab(tabId: number): void {
-        this.newConnection = chrome.tabs.connect(tabId);
+        this.newConnection = compat.tabs.connect(tabId);
 
         this.newConnection.onDisconnect.addListener(this.onDisconnect);
         this.newConnection.onMessage.addListener(this.queueMessage);
@@ -115,16 +110,16 @@ export class PopupManager {
      */
     private _generateDocument(
         msg: Readonly<unknown>,
-        sender: Readonly<browser.runtime.MessageSender>
+        sender: Readonly<Compat.Runtime.MessageSender>
     ): void {
-        if (sender.id === chrome.runtime.id) {
+        if (sender.id === compat.runtime.id) {
             try {
                 validateConnectMsg(msg);
             } catch {
                 return;
             }
 
-            chrome.runtime.onMessage.removeListener(this.generateDocument);
+            compat.runtime.onMessage.removeListener(this.generateDocument);
             this.connectTab(msg.tabId);
         }
     }
