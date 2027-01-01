@@ -1,18 +1,18 @@
 import assert from 'node:assert';
 import { afterEach, beforeEach, describe, it, mock } from 'node:test';
-import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '.';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '..';
 
-describe('background commons', () => {
+describe('background compatibility utilities', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
         describe(BROWSER, () => {
             describe('testInjectionUri', () => {
-                let compat: typeof import('../../../src/pages/shared/compat');
+                let compat: typeof import('../../../../src/pages/shared/compat');
 
                 beforeEach(async () => {
                     mockBrowser(BROWSER);
                     mockEnv({ BROWSER });
 
-                    compat = (await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat')));
+                    compat = (await load<typeof import('../../../../src/pages/shared/compat')>(import.meta.resolve('../../../../src/pages/shared/compat')));
                 });
 
                 it('passes with HTTP URLs', async () => {
