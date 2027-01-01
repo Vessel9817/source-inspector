@@ -35,10 +35,16 @@ describe('Mocking utilities', () => {
             // Test
             mockEnv({ NODE_ENV: 'abc' }, t);
 
-            const env = await load<typeof import('../../../src/pages/shared/index')>(import.meta.resolve('../../../src/pages/shared'));
+            const env1 = await load<typeof import('../../../src/pages/shared/index')>('../../../src/pages/shared');
+            const env2 = await load<typeof import('../../../src/pages/shared/index')>('../../../src/pages/shared/index');
 
             assert.equal(
-                env.NODE_ENV,
+                env1.NODE_ENV,
+                'abc',
+                'Module path affected module mockup'
+            );
+            assert.equal(
+                env2.NODE_ENV,
                 'abc',
                 'Module path affected module mockup'
             );
