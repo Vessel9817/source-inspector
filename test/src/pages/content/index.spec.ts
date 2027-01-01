@@ -17,11 +17,11 @@ describe('content script', () => {
                 // Mockups
                 mockEnv({ BROWSER: BROWSER }, t);
 
-                const compat = await import('../../../src/pages/shared/compat');
+                const compat = await import('../../../../src/pages/shared/compat');
                 const cleanup = t.mock.method(compat.content.runtime.onConnect, 'removeListener')
 
                 t.mock.module(
-                    import.meta.resolve('../../../src/pages/shared/compat'),
+                    import.meta.resolve('../../../../src/pages/shared/compat'),
                     {
                         exports: compat
                     }
@@ -29,7 +29,7 @@ describe('content script', () => {
                 t.mock.timers.enable({ apis: ['setTimeout'] });
 
                 // Test
-                await load<typeof import('../../../src/pages/content')>('../../../src/pages/content');
+                await load<typeof import('../../../../src/pages/content')>('../../../../src/pages/content');
                 t.mock.timers.runAll();
 
                 assert.equal(cleanup.mock.callCount(), 1);

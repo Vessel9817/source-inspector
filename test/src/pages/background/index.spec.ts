@@ -8,7 +8,7 @@ describe('background script', () => {
         let calls = 0;
 
         t.mock.module(
-            import.meta.resolve('../../../src/pages/background/popup'),
+            import.meta.resolve('../../../../src/pages/background/popup'),
             {
                 exports: {
                     default: () => {
@@ -20,7 +20,7 @@ describe('background script', () => {
 
         // Test
         mockEnv({}, t);
-        await load<typeof import('../../../src/pages/background')>('../../../src/pages/background');
+        await load<typeof import('../../../../src/pages/background')>('../../../../src/pages/background');
         assert.equal(calls, 1);
     });
 });

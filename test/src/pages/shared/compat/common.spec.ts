@@ -23,7 +23,7 @@ describe('compatibility utilities', () => {
                 }
 
                 // Test
-                const compat = await load<typeof import('../../../../src/pages/shared/compat/common')>(import.meta.resolve('../../../../src/pages/shared/compat/common'));
+                const compat = await load<typeof import('../../../../../src/pages/shared/compat/common')>(import.meta.resolve('../../../../../src/pages/shared/compat/common'));
 
                 compat.action().onClicked.addListener((...args) => {});
 

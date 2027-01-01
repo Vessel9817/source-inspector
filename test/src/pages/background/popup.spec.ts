@@ -30,11 +30,11 @@ describe('popup background script', () => {
 
                 mockEnv({ BROWSER }, t);
 
-                const compat = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
+                const compat = await load<typeof import('../../../../src/pages/shared/compat')>('../../../../src/pages/shared/compat');
 
                 t.mock.method(compat.background.action.onClicked, 'addListener', addListener);
                 t.mock.module(
-                    import.meta.resolve('../../../src/pages/shared/compat'),
+                    import.meta.resolve('../../../../src/pages/shared/compat'),
                     {
                         exports: compat
                     }
@@ -45,7 +45,7 @@ describe('popup background script', () => {
                 t.mock.timers.enable({ apis: ['setTimeout'] });
 
                 // Test
-                const { default: registerPopup } = await load<typeof import('../../../src/pages/background/popup')>('../../../src/pages/background/popup');
+                const { default: registerPopup } = await load<typeof import('../../../../src/pages/background/popup')>('../../../../src/pages/background/popup');
 
                 registerPopup();
             });
