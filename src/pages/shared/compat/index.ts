@@ -4,7 +4,6 @@
 
 export * as background from './background';
 export * as content from './content';
-export * as popup from './popup';
 
 export namespace Compat {
     export namespace Runtime {
