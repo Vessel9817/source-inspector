@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
-import { _getMessage, load, mockBrowser, mockEnv, unmockBrowser, unmockDOM } from '../shared';
+import { _getMessage, load, mockBrowser, mockEnv, unmockBrowser, unmockDOM } from '../../..';
 
 describe('Mocking utilities', () => {
     describe('_getMessage', () => {

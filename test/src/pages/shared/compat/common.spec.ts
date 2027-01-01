@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '..';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '../../../..';
 
 describe('compatibility utilities', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {

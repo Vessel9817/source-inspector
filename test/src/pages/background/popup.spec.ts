@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '../shared';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '../../..';
 
 describe('popup background script', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
@@ -30,7 +30,7 @@ describe('popup background script', () => {
 
                 mockEnv({ BROWSER }, t);
 
-                const compat = await load<typeof import('../../../../src/pages/shared/compat')>('../../../../src/pages/shared/compat');
+                const compat = await load<typeof import('../../../../src/pages/shared/compat')>(import.meta.resolve('../../../../src/pages/shared/compat'));
 
                 t.mock.method(compat.background.action.onClicked, 'addListener', addListener);
                 t.mock.module(
@@ -45,7 +45,7 @@ describe('popup background script', () => {
                 t.mock.timers.enable({ apis: ['setTimeout'] });
 
                 // Test
-                const { default: registerPopup } = await load<typeof import('../../../../src/pages/background/popup')>('../../../../src/pages/background/popup');
+                const { default: registerPopup } = await load<typeof import('../../../../src/pages/background/popup')>(import.meta.resolve('../../../../src/pages/background/popup'));
 
                 registerPopup();
             });
