@@ -23,9 +23,9 @@ describe('compatibility utilities', () => {
                 }
 
                 // Test
-                const compat = await load<typeof import('../../../../src/pages/shared/compat')>(import.meta.resolve('../../../../src/pages/shared/compat'));
+                const compat = await load<typeof import('../../../../src/pages/shared/compat/common')>(import.meta.resolve('../../../../src/pages/shared/compat/common'));
 
-                compat.background.action.onClicked.addListener((...args) => {});
+                compat.action().onClicked.addListener((...args) => {});
 
                 assert.equal(
                     addListener.mock.callCount(),

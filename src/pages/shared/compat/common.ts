@@ -8,7 +8,9 @@
 import { BROWSER } from '..';
 
 export function action() {
-    const _action = globalThis.browser?.browserAction || chrome.action;
+    const _action = BROWSER === 'chrome'
+        ? chrome.action
+        : browser.browserAction;
 
     return {
         /**
