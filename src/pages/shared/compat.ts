@@ -1,6 +1,7 @@
 /**
  * Cross-browser compatibility utilities
  */
+import { BROWSER } from '.';
 
 const _actionAPI = (typeof browser !== 'undefined' && browser.browserAction)
     || (typeof chrome !== 'undefined' && chrome.action)
@@ -127,9 +128,13 @@ const compat = {
             message: M,
             options?: chrome.runtime.MessageOptions,
         ): Promise<R> {
+            if (BROWSER === 'chrome') {
+                return chrome.runtime.sendMessage(extensionId, message, options);
+            }
+
             // Currently, Firefox can only have one async sender/receiver
             return new Promise((resolve) => {
-                chrome.runtime.sendMessage(extensionId, message, options, resolve)
+                chrome.runtime.sendMessage(extensionId, message, options, resolve);
             });
         },
     },
