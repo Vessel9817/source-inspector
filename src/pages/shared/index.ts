@@ -1,6 +1,6 @@
 import { createRoot, type Root } from 'react-dom/client';
 // Be wary of circular imports
-import compat from './compat';
+import { content } from './compat';
 // Be VERY intentional about importing from outside src/
 import type { BrowserName } from '../../../webpack/validators';
 
@@ -161,7 +161,8 @@ export function getMessage(
     messageName: keyof typeof import('../../../_locales/en/messages.json'),
     substitutions: string[]
 ): string {
-    return compat.i18n.getMessage(messageName, substitutions);
+    // i18n.getMessage is compatible with background and content script
+    return content.i18n.getMessage(messageName, substitutions);
 }
 
 /**

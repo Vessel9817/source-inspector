@@ -20,7 +20,7 @@ import type {
     UpdateTextMsg
 } from '../popup/msgs';
 import { getMessage } from '../shared';
-import compat, { type Compat } from '../shared/compat';
+import { background, type Compat } from '../shared/compat';
 import { type AttributeCacheEntry, updateAttributeCache } from './attributeCache';
 
 /**
@@ -449,7 +449,7 @@ function _disconnect(): void {
  * preventing new connections from being established
  */
 function _disconnectBackground(): void {
-    compat.runtime.onConnect.removeListener(_onConnect);
+    background.runtime.onConnect.removeListener(_onConnect);
 }
 
 /**
@@ -488,8 +488,8 @@ function _onConnect(connection: Compat.Runtime.Port): void {
  */
 function _connect(): void {
     // Notifying background we're ready to connect
-    compat.runtime.onConnect.addListener(_onConnect);
-    void compat.runtime.sendMessage(compat.runtime.id, {} as any);
+    background.runtime.onConnect.addListener(_onConnect);
+    void background.runtime.sendMessage(background.runtime.id, {} as any);
     console.log(getMessage('script_ready', []));
 
     // Removing listener after fixed timeout

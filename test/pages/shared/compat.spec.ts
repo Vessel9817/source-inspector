@@ -23,9 +23,9 @@ describe('cross-browser compatibility utilities', () => {
                 }
 
                 // Test
-                const { default: compat } = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
+                const compat = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
 
-                compat.action.onClicked.addListener((...args) => {});
+                compat.background.action.onClicked.addListener((...args) => {});
 
                 assert.equal(
                     addListener.mock.callCount(),
