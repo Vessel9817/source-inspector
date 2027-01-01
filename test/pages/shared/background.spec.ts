@@ -12,7 +12,7 @@ describe('background commons', () => {
                     mockBrowser(BROWSER);
                     mockEnv({ BROWSER });
 
-                    compat = (await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat'));
+                    compat = (await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat')));
                 });
 
                 it('passes with HTTP URLs', async () => {
