@@ -1,13 +1,13 @@
 import path from 'node:path';
 import { SourceMapGenerator } from 'source-map';
-import { type Tap } from 'tapable';
+import type { Tap } from 'tapable';
 import type {
     AssetInfo,
     Compiler,
     WebpackPluginInstance
 } from 'webpack';
 import sources, { type RawSourceMap } from 'webpack-sources';
-import { type Manifest } from '../assets/manifest';
+import type { Manifest } from '../assets/manifest';
 
 interface GenerateFilePluginArgs {
     target: string;

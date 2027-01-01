@@ -32,7 +32,10 @@ const unknownKeywords = [
     'x-intellij-html-description',
     'x-intellij-enum-metadata',
     // package.json
-    'tsType'
+    'tsType',
+    // tsconfig.json
+    'allowComments',
+    'deprecationMessage',
 ];
 
 async function sourceFiles(directory: string): Promise<string[]> {

@@ -5,7 +5,7 @@
  */
 
 import { v4 as uuid } from 'uuid';
-import { TIMEOUT_MS } from '../popup/background';
+import { TIMEOUT_MS } from '../background/popup';
 import type {
     ConnectMsg,
     PopupMsg,
@@ -20,6 +20,7 @@ import type {
     UpdateTextMsg
 } from '../popup/msgs';
 import { getMessage } from '../shared';
+import { background, type Compat } from '../shared/compat';
 import { type AttributeCacheEntry, updateAttributeCache } from './attributeCache';
 
 /**
@@ -81,7 +82,7 @@ const ADD_NODE_SUPPORTED_TYPES = new Set<Readonly<number>>([
     // ,Node['ENTITY_NODE']
     // ,Node['NOTATION_NODE']
 ]);
-let _connection: browser.runtime.Port | undefined;
+let _connection: Compat.Runtime.Port | undefined;
 let _observer: MutationObserver | undefined;
 const _elementMap = new WeakMap<Node, string>();
 const _attrMap = new WeakMap<Element, AttributeCacheEntry[]>();
@@ -448,14 +449,14 @@ function _disconnect(): void {
  * preventing new connections from being established
  */
 function _disconnectBackground(): void {
-    chrome.runtime.onConnect.removeListener(_onConnect);
+    background.runtime.onConnect.removeListener(_onConnect);
 }
 
 /**
  * The connection handler. Posts document updates to the popup.
  * @param connection The new connection
  */
-function _onConnect(connection: browser.runtime.Port): void {
+function _onConnect(connection: Compat.Runtime.Port): void {
     console.log(getMessage('script_connected', []));
 
     // Completing connection initialization
@@ -487,8 +488,8 @@ function _onConnect(connection: browser.runtime.Port): void {
  */
 function _connect(): void {
     // Notifying background we're ready to connect
-    chrome.runtime.onConnect.addListener(_onConnect);
-    chrome.runtime.sendMessage(chrome.runtime.id, {} as any);
+    background.runtime.onConnect.addListener(_onConnect);
+    void background.runtime.sendMessage(background.runtime.id, {} as any);
     console.log(getMessage('script_ready', []));
 
     // Removing listener after fixed timeout

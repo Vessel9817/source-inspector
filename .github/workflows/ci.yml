@@ -79,7 +79,7 @@ jobs:
       - name: Install node modules
         run: npm ci --no-fund
       - name: Run tests
-        run: npm test
+        run: npm run test:coverage
   # Checks Firefox extension API compatibility
   web-ext:
     permissions:

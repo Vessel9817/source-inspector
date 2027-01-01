@@ -1,8 +1,12 @@
 import assert from 'node:assert';
 import { mock, type MockModuleContext, type TestContext } from 'node:test';
-import { type BrowserName } from '../../../webpack/validators';
 
-// Doesn't actually need to be the default locale
+// Be VERY intentional about importing from outside src/ and test/
+import type { BrowserName } from '../../../webpack/validators';
+export { ALLOWED_BROWSERS } from '../../../webpack/validators';
+
+// Doesn't actually need to be the default locale,
+// just needs to contain all message keys
 const defaultLocale = {
     ...await import('../../../_locales/en/messages.json'),
     $schema: undefined // Ignore
@@ -15,7 +19,7 @@ const defaultLocale = {
  * @param substitutions The text to substitute
  * @returns A blank message
  */
-const getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (messageName, substitutions) => {
+export const _getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (messageName, substitutions) => {
     assert.ok(
         messageName in defaultLocale,
         `Locale message for key "${messageName}" missing`
@@ -32,6 +36,12 @@ const getMessage: typeof import('../../../src/pages/shared')['getMessage'] = (me
     return '';
 };
 
+/**
+ * Mocks the shared env module with test APIs.
+ * Inherits default values of environment variables.
+ * @param exports APIs or environment variables to override
+ * @param t The test context, for mocking APIs
+ */
 export function mockEnv(
     exports?: Partial<typeof import('../../../src/pages/shared')>,
     t?: TestContext
@@ -40,13 +50,17 @@ export function mockEnv(
         import.meta.resolve('../../../src/pages/shared'),
         {
             exports: {
-                getMessage,
+                getMessage: _getMessage,
                 ...exports
             }
         }
     );
 }
 
+/**
+ * Load a module. Useful for reloading modules after external module mockups.
+ * @param path The module path. Should be fully qualified with `import.meta.resolve`.
+ */
 export async function load<T>(path: Readonly<string>): Promise<T> {
     // Query string invalidates module cache
     return await import(`${path}?${crypto.randomUUID()}`);
@@ -54,7 +68,6 @@ export async function load<T>(path: Readonly<string>): Promise<T> {
 
 /**
  * Mocks extension globals with no-op APIs and dummy values.
- * @implNote APIs and objects are partial. Any new APIs used should be added.
  * @see {@link unmockBrowser}
  */
 export function mockBrowser(browserName: BrowserName): void {
@@ -62,179 +75,57 @@ export function mockBrowser(browserName: BrowserName): void {
 
     // General extension APIs
     globalThis.browser = {
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 45
-         */
         extension: {
-            /**
-             * Minimum Chrome version: 12
-             * Minimum Firefox version: *48
-             * Minimum Firefox for Android version: *48
-             */
             isAllowedFileSchemeAccess: (...args) => Promise.resolve(false),
-            /**
-             * Minimum Chrome version: 12
-             * Minimum Firefox version: 48
-             * Minimum Firefox for Android version: 48
-             */
             isAllowedIncognitoAccess: (...args) => Promise.resolve(false)
         }
     } as typeof browser;
     globalThis.chrome = {
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: *45
-         */
         extension: {
-            /**
-             * Minimum Chrome version: 7
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             inIncognitoContext: false
         },
-        /**
-         * Minimum Chrome version: 17
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 48
-         */
         i18n: {
-            /**
-             * Minimum Chrome version: 17
-             * Minimum Firefox version: *45
-             * Minimum Firefox for Android version: 48
-             */
-            getMessage
+            getMessage: _getMessage
         },
-        /**
-         * Minimum Chrome version: 22
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 48
-         */
         runtime: {
-            /**
-             * Minimum Chrome version: 22
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
+            id,
             getURL: (path) => {
                 return browserName === 'chrome'
                     ? `chrome-extension://${id}/${path}`
                     : `moz-extension://${id}/${path}`
             },
-            /**
-             * Minimum Chrome version: 22
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
-            id,
-            /**
-             * Minimum Chrome version: 26
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             onConnect: {
                 addListener: (...args) => {},
                 removeListener: (...args) => {}
             },
-            /**
-             * Minimum Chrome version: 26
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             onMessage: {
                 addListener: (...args) => {},
                 removeListener: (...args) => {}
             },
-            /**
-             * Minimum Chrome version: 26
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 48
-             */
             sendMessage: (...args) => {}
         },
-        /**
-         * Minimum Chrome version: *88
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 102
-         */
         scripting: {
-            /**
-             * Minimum Chrome version: 102
-             * Minimum Firefox version: 102
-             * Minimum Firefox for Android version: 102
-             */
             ExecutionWorld: {
-                /**
-                 * Minimum Chrome version: 102
-                 * Minimum Firefox version: 102
-                 * Minimum Firefox for Android version: 102
-                 */
                 ISOLATED: 'isolated' as const,
             } as unknown,
-            /**
-             * Minimum Chrome version: *102
-             * Minimum Firefox version: *102
-             * Minimum Firefox for Android version: *102
-             */
             executeScript: (...args) => {},
         },
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         * Minimum Firefox for Android version: 54
-         */
         tabs: {
-            /**
-             * Minimum Chrome version: *5
-             * Minimum Firefox version: *45
-             * Minimum Firefox for Android version: *54
-             */
             connect: (...args) => {
                 return {
-                    /**
-                     * Minimum Chrome version: 26
-                     * Minimum Firefox version: 45
-                     * Minimum Firefox for Android version: 48
-                     */
                     disconnect: () => {},
-                    /**
-                     * Minimum Chrome version: 26
-                     * Minimum Firefox version: 45
-                     * Minimum Firefox for Android version: 48
-                     */
                     onDisconnect: {
                         addListener: () => {}
                     },
-                    /**
-                     * Minimum Chrome version: 26
-                     * Minimum Firefox version: 45
-                     * Minimum Firefox for Android version: 48
-                     */
                     onMessage: {
                         addListener: () => {}
                     }
                 } as unknown;
             },
-            /**
-             * Minimum Chrome version: *20
-             * Minimum Firefox version: *45
-             * Minimum Firefox for Android version: *54
-             */
+            create: (...args) => {},
             sendMessage: (...args) => {}
         },
-        /**
-         * Minimum Chrome version: 4
-         * Minimum Firefox version: 45
-         */
         windows: {
-            /**
-             * Minimum Chrome version: *5
-             * Minimum Firefox version: *52
-             */
             create: (...args) => {}
         }
     } as typeof chrome;
@@ -244,13 +135,7 @@ export function mockBrowser(browserName: BrowserName): void {
         // MV3
         globalThis.chrome = {
             ...globalThis.chrome,
-            /**
-             * Minimum Chrome version: 88
-             */
             action: {
-                /**
-                 * Minimum Chrome version: 88
-                 */
                 onClicked: {
                     addListener: (...args) => {}
                 }
@@ -261,15 +146,7 @@ export function mockBrowser(browserName: BrowserName): void {
         // MV2
         globalThis.browser = {
             ...globalThis.browser,
-            /**
-             * Minimum Firefox version: 45
-             * Minimum Firefox for Android version: 55
-             */
             browserAction: {
-                /**
-                 * Minimum Firefox version: *45
-                 * Minimum Firefox for Android version: *55
-                 */
                 onClicked: {
                     addListener: (...args) => {}
                 }
@@ -318,14 +195,14 @@ export function mockDOM(): void {
      * Minimum Firefox version: 14
      * Minimum Firefox for Android version: 14
      */
-    const MutationObserver = Object.create({});
+    const _MutationObserver = Object.create({});
 
     /**
      * Minimum Chrome version: 26*
      * Minimum Firefox version: 14*
      * Minimum Firefox for Android version: 14
      */
-    MutationObserver.constructor = (callback: MutationCallback) => {
+    _MutationObserver.constructor = (callback: MutationCallback) => {
         return {
             /**
              * Minimum Chrome version: 18
@@ -342,88 +219,88 @@ export function mockDOM(): void {
         };
     };
 
-    globalThis.MutationObserver = MutationObserver;
+    globalThis.MutationObserver = _MutationObserver;
 
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    const Node = Object.create({});
+    const _Node = Object.create({});
 
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ELEMENT_NODE = 1;
+    _Node.ELEMENT_NODE = 1;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ATTRIBUTE_NODE = 2;
+    _Node.ATTRIBUTE_NODE = 2;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.TEXT_NODE = 3;
+    _Node.TEXT_NODE = 3;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.CDATA_SECTION_NODE = 4;
+    _Node.CDATA_SECTION_NODE = 4;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ENTITY_REFERENCE_NODE = 5;
+    _Node.ENTITY_REFERENCE_NODE = 5;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.ENTITY_NODE = 6;
+    _Node.ENTITY_NODE = 6;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.PROCESSING_INSTRUCTION_NODE = 7;
+    _Node.PROCESSING_INSTRUCTION_NODE = 7;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.COMMENT_NODE = 8;
+    _Node.COMMENT_NODE = 8;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.DOCUMENT_NODE = 9;
+    _Node.DOCUMENT_NODE = 9;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.DOCUMENT_TYPE_NODE = 10;
+    _Node.DOCUMENT_TYPE_NODE = 10;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.DOCUMENT_FRAGMENT_NODE = 11;
+    _Node.DOCUMENT_FRAGMENT_NODE = 11;
     /**
      * Minimum Chrome version: 1
      * Minimum Firefox version: 1
      * Minimum Firefox for Android version: 4
      */
-    Node.NOTATION_NODE = 12;
-    globalThis.Node = Node;
+    _Node.NOTATION_NODE = 12;
+    globalThis.Node = _Node;
 }
 
 /**

@@ -8,21 +8,19 @@ describe('background script', () => {
         let calls = 0;
 
         t.mock.module(
-            import.meta.resolve('../../../src/pages/popup/background'),
+            import.meta.resolve('../../../src/pages/background/popup'),
             {
                 exports: {
-                    default: t.mock.fn(
-                        () => {
-                            calls++;
-                        }
-                    )
+                    default: () => {
+                        calls++;
+                    }
                 }
             }
         );
 
         // Test
         mockEnv({}, t);
-        await load('../../../src/pages/background');
+        await load<typeof import('../../../src/pages/background')>('../../../src/pages/background');
         assert.equal(calls, 1);
     });
 });

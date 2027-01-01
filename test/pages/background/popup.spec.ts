@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { load, mockBrowser, mockEnv, unmockBrowser } from '../shared';
-
-// Be VERY intentional about importing from outside src/ and test/
-import { ALLOWED_BROWSERS } from '../../../webpack/validators';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '../shared';
 
 describe('popup background script', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
         describe(BROWSER, () => {
-            beforeEach(() => {
+            beforeEach(async () => {
                 mockBrowser(BROWSER);
             });
 
@@ -31,20 +28,24 @@ describe('popup background script', () => {
                     });
                 };
 
-                if (BROWSER === 'chrome') {
-                    globalThis.chrome.action.onClicked.addListener = addListener;
-                }
-                else {
-                    globalThis.browser.browserAction.onClicked.addListener = addListener;
-                }
-
-                const cleanup = t.mock.method(globalThis.chrome.runtime.onMessage, 'removeListener');
-
-                t.mock.timers.enable({ apis: ['setTimeout'], now: Date.now() });
                 mockEnv({ BROWSER }, t);
 
+                const compat = await load<typeof import('../../../src/pages/shared/compat')>('../../../src/pages/shared/compat');
+
+                t.mock.method(compat.background.action.onClicked, 'addListener', addListener);
+                t.mock.module(
+                    import.meta.resolve('../../../src/pages/shared/compat'),
+                    {
+                        exports: compat
+                    }
+                );
+
+                const cleanup = t.mock.method(compat.background.runtime.onMessage, 'removeListener');
+
+                t.mock.timers.enable({ apis: ['setTimeout'] });
+
                 // Test
-                const { default: registerPopup } = await load<typeof import('../../../src/pages/popup/background')>('../../../src/pages/popup/background');
+                const { default: registerPopup } = await load<typeof import('../../../src/pages/background/popup')>('../../../src/pages/background/popup');
 
                 registerPopup();
             });
