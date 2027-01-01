@@ -1,7 +1,7 @@
 import { Mutex, withTimeout } from 'async-mutex';
 import React, { createContext, ReactNode } from 'react';
 import { getMessage } from '../shared';
-import compat, { type Compat } from '../shared/compat';
+import { background, type Compat } from '../shared/compat';
 import type { StoredVirtualNodeProps } from './base';
 import type {
     StoredVirtualAttributeProps,
@@ -81,11 +81,11 @@ export class PopupManager {
      * Notifies the background page that the popup is ready to connect
      */
     public connect(): Promise<void> {
-        compat.runtime.onMessage.addListener(this.generateDocument);
+        background.runtime.onMessage.addListener(this.generateDocument);
 
         const msg: any = {};
 
-        return compat.runtime.sendMessage(compat.runtime.id, msg);
+        return background.runtime.sendMessage(background.runtime.id, msg);
     }
 
     /**
@@ -93,7 +93,7 @@ export class PopupManager {
      * @param tabId The tab ID of the inspected tab
      */
     private _connectTab(tabId: number): void {
-        this.newConnection = compat.tabs.connect(tabId);
+        this.newConnection = background.tabs.connect(tabId);
 
         this.newConnection.onDisconnect.addListener(this.onDisconnect);
         this.newConnection.onMessage.addListener(this.queueMessage);
@@ -112,14 +112,14 @@ export class PopupManager {
         msg: Readonly<unknown>,
         sender: Readonly<Compat.Runtime.MessageSender>
     ): void {
-        if (sender.id === compat.runtime.id) {
+        if (sender.id === background.runtime.id) {
             try {
                 validateConnectMsg(msg);
             } catch {
                 return;
             }
 
-            compat.runtime.onMessage.removeListener(this.generateDocument);
+            background.runtime.onMessage.removeListener(this.generateDocument);
             this.connectTab(msg.tabId);
         }
     }

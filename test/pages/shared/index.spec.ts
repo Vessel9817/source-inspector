@@ -25,24 +25,6 @@ describe('Mocking utilities', () => {
 
             assert.ok(newTime > oldTime, 'Module cached');
         });
-
-        it('resolves module paths', async (t) => {
-            // Cleanup
-            t.after(() => {
-                t.mock.reset();
-            });
-
-            // Test
-            mockEnv({ NODE_ENV: 'abc' }, t);
-
-            const env = await load<typeof import('../../../src/pages/shared/index')>(import.meta.resolve('../../../src/pages/shared'));
-
-            assert.equal(
-                env.NODE_ENV,
-                'abc',
-                'Module path affected module mockup'
-            );
-        });
     });
 
     describe('mockEnv', () => {

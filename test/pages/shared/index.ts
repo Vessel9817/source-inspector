@@ -59,7 +59,7 @@ export function mockEnv(
 
 /**
  * Load a module. Useful for reloading modules after external module mockups.
- * @param path The module path
+ * @param path The module path. Should be fully qualified with `import.meta.resolve`.
  */
 export async function load<T>(path: Readonly<string>): Promise<T> {
     // Query string invalidates module cache

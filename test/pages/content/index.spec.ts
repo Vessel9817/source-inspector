@@ -17,15 +17,13 @@ describe('content script', () => {
                 // Mockups
                 mockEnv({ BROWSER: BROWSER }, t);
 
-                const { default: compat } = await import('../../../src/pages/shared/compat');
-                const cleanup = t.mock.method(compat.runtime.onConnect, 'removeListener')
+                const compat = await import('../../../src/pages/shared/compat');
+                const cleanup = t.mock.method(compat.content.runtime.onConnect, 'removeListener')
 
                 t.mock.module(
                     import.meta.resolve('../../../src/pages/shared/compat'),
                     {
-                        exports: {
-                            default: compat
-                        }
+                        exports: compat
                     }
                 );
                 t.mock.timers.enable({ apis: ['setTimeout'] });

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '.';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockEnv, unmockBrowser } from '..';
 
-describe('cross-browser compatibility utilities', () => {
+describe('compatibility utilities', () => {
     for (const BROWSER of ALLOWED_BROWSERS) {
         describe(BROWSER, () => {
             beforeEach(() => {
@@ -23,9 +23,9 @@ describe('cross-browser compatibility utilities', () => {
                 }
 
                 // Test
-                const { default: compat } = await load<typeof import('../../../src/pages/shared/compat')>(import.meta.resolve('../../../src/pages/shared/compat'));
+                const compat = await load<typeof import('../../../../src/pages/shared/compat/common')>(import.meta.resolve('../../../../src/pages/shared/compat/common'));
 
-                compat.action.onClicked.addListener((...args) => {});
+                compat.action().onClicked.addListener((...args) => {});
 
                 assert.equal(
                     addListener.mock.callCount(),
