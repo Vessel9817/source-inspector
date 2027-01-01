@@ -2,30 +2,68 @@
  * Cross-browser compatibility utilities
  */
 
-const _action = (typeof browser !== 'undefined' && browser.browserAction)
+const _actionAPI = (typeof browser !== 'undefined' && browser.browserAction)
     || (typeof chrome !== 'undefined' && chrome.action)
     || undefined;
 
-const _windows = {
+const _action = _actionAPI && {
+    /**
+     * Minimum Chrome version: 88
+     * Minimum Firefox version: *45
+     * Minimum Firefox for Android version: *55
+     */
+    onClicked: _actionAPI.onClicked,
+};
+
+const _scripting = (typeof chrome !== 'undefined' && chrome.scripting) ? {
+    /**
+     * Minimum Chrome version: *102
+     * Minimum Firefox version: *102
+     * Minimum Firefox for Android version: *102
+     */
+    executeScript: chrome.scripting.executeScript,
+    /**
+     * Minimum Chrome version: *102
+     * Minimum Firefox version: *102
+     * Minimum Firefox for Android version: *102
+     */
+    ExecutionWorld: chrome.scripting.ExecutionWorld,
+} : undefined;
+
+const _tabs = (typeof chrome !== 'undefined' && chrome.tabs) ? {
+    /**
+     * Minimum Chrome version: *26
+     * Minimum Firefox version: *45
+     * Minimum Firefox for Android version: *54
+     */
+    connect: chrome.tabs.connect,
+    /**
+     * Minimum Chrome version: *5
+     * Minimum Firefox version: *45
+     * Minimum Firefox for Android version: *54
+     */
+    create: chrome.tabs.create,
+    /**
+     * Minimum Chrome version: *20
+     * Minimum Firefox version: *45
+     * Minimum Firefox for Android version: *54
+     */
+    sendMessage: chrome.tabs.sendMessage,
+} : undefined;
+
+const _windows = (typeof chrome !== 'undefined' && chrome.windows) ? {
     /**
      * Minimum Chrome version: *5
      * Minimum Firefox version: *52
      */
     create: chrome.windows.create
-};
+} : undefined;
 
 const compat = {
     /**
-     * @implNote Not available in content scripts
+     * @implNote `undefined` within content scripts
      */
-    action: {
-        /**
-         * Minimum Chrome version: 88
-         * Minimum Firefox version: *45
-         * Minimum Firefox for Android version: *55
-         */
-        onClicked: _action?.onClicked!,
-    },
+    action: _action!,
     extension: {
         /**
          * Minimum Chrome version: 12
@@ -95,44 +133,19 @@ const compat = {
             });
         },
     },
-    scripting: {
-        /**
-         * Minimum Chrome version: *102
-         * Minimum Firefox version: *102
-         * Minimum Firefox for Android version: *102
-         */
-        executeScript: chrome.scripting.executeScript,
-        /**
-         * Minimum Chrome version: *102
-         * Minimum Firefox version: *102
-         * Minimum Firefox for Android version: *102
-         */
-        ExecutionWorld: chrome.scripting.ExecutionWorld,
-    },
-    tabs: {
-        /**
-         * Minimum Chrome version: *26
-         * Minimum Firefox version: *45
-         * Minimum Firefox for Android version: *54
-         */
-        connect: chrome.tabs.connect,
-        /**
-         * Minimum Chrome version: *5
-         * Minimum Firefox version: *45
-         * Minimum Firefox for Android version: *54
-         */
-        create: chrome.tabs.create,
-        /**
-         * Minimum Chrome version: *20
-         * Minimum Firefox version: *45
-         * Minimum Firefox for Android version: *54
-         */
-        sendMessage: chrome.tabs.sendMessage,
-    },
     /**
-     * @implNote Unavailable on Firefox for Android. Instead, see: {@link compat.tabs}
+     * @implNote `undefined` within content scripts
      */
-    windows: _windows as typeof _windows | undefined,
+    scripting: _scripting!,
+    /**
+     * @implNote `undefined` within content scripts
+     */
+    tabs: _tabs!,
+    /**
+     * @implNote `undefined` within content scripts
+     * @implNote `undefined` within Firefox for Android. Instead, see: {@link compat.tabs}
+     */
+    windows: _windows,
 };
 
 export namespace Compat {
