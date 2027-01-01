@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { ALLOWED_BROWSERS, load, mockBrowser, mockDOM, mockEnv, unmockBrowser, unmockDOM } from '../shared';
+import { ALLOWED_BROWSERS, load, mockBrowser, mockDOM, mockEnv, unmockBrowser, unmockDOM } from '../../..';
 
 describe('content script', () => {
     beforeEach(() => {
@@ -17,11 +17,11 @@ describe('content script', () => {
                 // Mockups
                 mockEnv({ BROWSER: BROWSER }, t);
 
-                const compat = await import('../../../src/pages/shared/compat');
+                const compat = await load<typeof import('../../../../src/pages/shared/compat')>(import.meta.resolve('../../../../src/pages/shared/compat'));
                 const cleanup = t.mock.method(compat.content.runtime.onConnect, 'removeListener')
 
                 t.mock.module(
-                    import.meta.resolve('../../../src/pages/shared/compat'),
+                    import.meta.resolve('../../../../src/pages/shared/compat'),
                     {
                         exports: compat
                     }
@@ -29,7 +29,7 @@ describe('content script', () => {
                 t.mock.timers.enable({ apis: ['setTimeout'] });
 
                 // Test
-                await load<typeof import('../../../src/pages/content')>('../../../src/pages/content');
+                await load<typeof import('../../../../src/pages/content')>(import.meta.resolve('../../../../src/pages/content'));
                 t.mock.timers.runAll();
 
                 assert.equal(cleanup.mock.callCount(), 1);

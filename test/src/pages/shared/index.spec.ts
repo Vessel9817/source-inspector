@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
-import { _getMessage, load, mockBrowser, mockEnv, unmockBrowser, unmockDOM } from '../shared';
+import { _getMessage, load, mockBrowser, mockEnv, unmockBrowser, unmockDOM } from '../../..';
 
 describe('Mocking utilities', () => {
     describe('_getMessage', () => {
@@ -38,7 +38,7 @@ describe('Mocking utilities', () => {
                 // Test
                 mockEnv({ NODE_ENV: 'abc' }, t);
 
-                const env = await load<typeof import('../../../src/pages/shared')>(import.meta.resolve('../../../src/pages/shared'));
+                const env = await load<typeof import('../../../../src/pages/shared')>(import.meta.resolve('../../../../src/pages/shared'));
 
                 assert.equal(
                     env.NODE_ENV,
@@ -56,7 +56,7 @@ describe('Mocking utilities', () => {
                 // Test
                 mockEnv({ NODE_ENV: 'abc' });;
 
-                const env = await load<typeof import('../../../src/pages/shared')>(import.meta.resolve('../../../src/pages/shared'));
+                const env = await load<typeof import('../../../../src/pages/shared')>(import.meta.resolve('../../../../src/pages/shared'));
 
                 assert.equal(
                     env.NODE_ENV,
@@ -111,7 +111,7 @@ describe('Mocking utilities', () => {
             // Test
             mockEnv({}, t);
 
-            const env = await load<typeof import('../../../src/pages/shared')>(import.meta.resolve('../../../src/pages/shared'));
+            const env = await load<typeof import('../../../../src/pages/shared')>(import.meta.resolve('../../../../src/pages/shared'));
 
             assert.equal(
                 env.getMessage,

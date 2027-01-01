@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { updateAttributeCache } from '../../../src/pages/content/attributeCache';
-import { mockDOM, unmockDOM } from '../shared';
+import { updateAttributeCache } from '../../../../src/pages/content/attributeCache';
+import { mockDOM, unmockDOM } from '../../..';
 
 describe('Content script attribute cache', () => {
     beforeEach(() => {

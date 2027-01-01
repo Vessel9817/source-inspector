@@ -59,6 +59,6 @@ export function optional<T>(
     validator: (y: unknown) => asserts y is T
 ): asserts x is T | undefined {
     if (x !== undefined) {
-        validator(x);
+        return validator(x);
     }
 }
