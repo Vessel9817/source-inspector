@@ -58,7 +58,7 @@
         "tsx": "^4.23.16",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
         "web-ext": "^10.10.0",
-        "webpack": "^5.113.0",
+        "webpack": "^5.114.5",
         "webpack-dev-server": "^6.4.1",
         "webpack-sources": "^3.8.0",
         "yaml": "^2.9.1"
